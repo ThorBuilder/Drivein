@@ -6,7 +6,8 @@ Crochet pattern brand: five PDF patterns ("The Hours" collection), a brand sheet
 - `build/`: the files that make them.
   - `calc.py`: every stitch count and measurement, with checks.
   - `content.py`: the pattern text.
-  - `art.py`: the logo, illustrations, charts and diagrams.
+  - `scenes.py`: the painted-style scenes on the covers and shop images.
+  - `art.py`: the logo, schematics, charts and diagrams.
   - `build.py` and `brand.py`: page layout.
   - `fonts/`: Cormorant Garamond and Jost (SIL Open Font License).
 

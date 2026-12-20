@@ -123,6 +123,10 @@ table.stripes td, table.stripes th { padding: 2.4pt 4pt; font-size: 7.8pt; }
 .cover .no { font-size: 7.5pt; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
 .arch { margin-top: 0.35in; width: 5.6in; height: 5.9in; background: var(--paper); border-radius: 2.8in 2.8in 6pt 6pt; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 1px rgba(46,41,37,0.06); }
 .arch svg { width: 4.6in; height: auto; }
+.arch.scene { overflow: hidden; box-shadow: 0 14px 34px rgba(46, 41, 37, 0.16); }
+.arch.scene img, .side-art.scene img, .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.side-art.scene { padding: 0; overflow: hidden; width: 2.45in; height: 2.58in; margin: 0 auto 12pt; border-radius: 1.225in 1.225in 4pt 4pt; }
+.thumb { width: 1.05in; height: 1.11in; border-radius: 0.525in 0.525in 3pt 3pt; overflow: hidden; margin: 0 auto 6pt; }
 .cover h1 { font-size: 64pt; line-height: 1; margin-top: 0.32in; letter-spacing: 0.01em; }
 .cover .kind { font-family: "Cormorant Garamond"; font-style: italic; font-size: 22pt; color: var(--muted); margin-top: 4pt; }
 .cover .meta { margin-top: auto; display: flex; gap: 0; font-size: 7.6pt; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); }
@@ -157,7 +161,7 @@ def cover(P):
     meta = "".join(f"<span>{m}</span>" for m in P["meta"])
     return f"""<section class="cover" style="background:{P['bg']}">
   <div class="top">{brandline()}<div class="no">{COLLECTION} · No.&nbsp;{P['no']}</div></div>
-  <div class="arch">{P['art']}</div>
+  <div class="arch scene"><img src="scenes/{P['key']}.jpg" alt=""></div>
   <h1>{P['name']}</h1>
   <div class="kind">{P['kind']}</div>
   <div class="meta">{meta}</div>
@@ -187,7 +191,7 @@ def about(P):
   <div class="intro"><p>{P['blurb']}</p><p>{P['blurb2']}</p>
     {shop}
   </div>
-  <div><div class="side-art">{P['art_small'].replace('width="150"', 'width="190"').replace('width="130"', 'width="170"').replace('width="140"', 'width="180"')}</div>
+  <div><div class="side-art scene"><img src="scenes/{P['key']}-sm.jpg" alt=""></div>
     <div class="toc"><span class="eyebrow">In this pattern</span><ol>{toc}</ol></div></div>
 </div>
 <div class="glance"><span class="eyebrow">At a glance</span><dl>{dl}</dl></div>
@@ -196,7 +200,7 @@ def about(P):
 
 def closing(P):
     others = "".join(
-        f"<div>{O['art_small']}<br>{O['name']}</div>" for O in PATTERNS if O["key"] != P["key"])
+        f'<div><div class="thumb"><img src="scenes/{O["key"]}-sm.jpg" alt=""></div>{O["name"]}</div>' for O in PATTERNS if O["key"] != P["key"])
     return f"""<section class="newpage closing">
 {art.logo_mark(54)}
 <h2><span class="mk">@@closing@@</span>Thank you for making with us</h2>
@@ -236,15 +240,15 @@ body {{ margin:0; width:1000px; height:1000px; background:{P['bg']}; font-family
 .top {{ width:100%; display:flex; justify-content:space-between; align-items:center; padding:46px 56px 0; box-sizing:border-box; }}
 .brandline {{ display:flex; align-items:center; gap:12px; font-family:"Cormorant Garamond"; font-size:30px; font-weight:600; letter-spacing:0.06em; }}
 .tag {{ font-size:15px; letter-spacing:0.22em; text-transform:uppercase; background:#2E2925; color:#FBF8F3; padding:10px 16px; border-radius:3px; }}
-.arch {{ margin-top:30px; width:560px; height:560px; background:#FBF8F3; border-radius:280px 280px 10px 10px; display:flex; align-items:center; justify-content:center; }}
-.arch svg {{ width:470px; height:auto; }}
-h1 {{ font-family:"Cormorant Garamond"; font-weight:500; font-size:86px; line-height:1; margin:30px 0 0; }}
+.arch {{ margin-top:26px; width:552px; height:582px; border-radius:276px 276px 10px 10px; overflow:hidden; box-shadow:0 16px 40px rgba(46,41,37,.18); }}
+.arch img {{ width:100%; height:100%; object-fit:cover; display:block; }}
+h1 {{ font-family:"Cormorant Garamond"; font-weight:500; font-size:80px; line-height:1; margin:24px 0 0; }}
 .kind {{ font-family:"Cormorant Garamond"; font-style:italic; font-size:34px; color:#7A6E63; margin-top:6px; }}
-.meta {{ margin-top:22px; font-size:15px; letter-spacing:0.2em; text-transform:uppercase; }}
+.meta {{ margin-top:16px; font-size:15px; letter-spacing:0.2em; text-transform:uppercase; }}
 .meta span + span::before {{ content:"·"; margin:0 14px; color:#B5694A; }}
 </style></head><body>
 <div class="top"><div class="brandline">{art.logo_mark(44)}<span>LINEN HOUR</span></div><div class="tag">PDF pattern</div></div>
-<div class="arch">{P['art']}</div>
+<div class="arch"><img src="scenes/{P['key']}.jpg" alt=""></div>
 <h1>{P['name']}</h1><div class="kind">{P['kind']} · crochet pattern</div>
 <div class="meta">{meta}</div>
 </body></html>"""
@@ -282,7 +286,8 @@ def render_pattern(P, out):
 
 
 def main():
-    import brand
+    import brand, scenes
+    scenes.render_all()
     for P in PATTERNS:
         slug = f"{P['no']}-{P['name'].lower().replace(' ', '-')}-{P['kind'].lower().replace(' ', '-')}"
         pages = render_pattern(P, os.path.join(OUT, f"LinenHour-{slug}.pdf"))

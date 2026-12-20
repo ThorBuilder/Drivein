@@ -1,3 +1,4 @@
 build/preview/
 build/__pycache__/
 build/_tmp_*
+build/scenes/

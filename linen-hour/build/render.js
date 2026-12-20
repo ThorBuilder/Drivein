@@ -1,4 +1,4 @@
-// usage: node render.js in.html out.(pdf|png) [width height scale]
+// usage: node render.js in.html out.(pdf|png|jpg) [width height scale]
 const { chromium } = require('playwright');
 (async () => {
   const [, , inp, out, w, h, s] = process.argv;
@@ -9,7 +9,9 @@ const { chromium } = require('playwright');
   if (out.endsWith('.pdf')) {
     await page.pdf({ path: out, preferCSSPageSize: true, printBackground: true });
   } else {
-    await page.screenshot({ path: out, fullPage: !(+h) });
+    const opts = { path: out, fullPage: !(+h) };
+    if (out.endsWith('.jpg')) { opts.type = 'jpeg'; opts.quality = 90; }
+    await page.screenshot(opts);
   }
   await browser.close();
 })();

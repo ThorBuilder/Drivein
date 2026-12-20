@@ -27,7 +27,7 @@ def brand_html(CSS, PATTERNS):
         f'<div class="swatch"><div style="background:{h}"></div><b>{n}</b><span>{h}</span><span>{u}</span></div>'
         for n, h, u in PALETTE)
     pr = "".join(f"<tr><td>{n}</td><td class='muted'>{k}</td><td><b>{p}</b></td></tr>" for n, k, p in PRICES)
-    covers = "".join(f"<div>{P['art_small']}<br>{P['name']}</div>" for P in PATTERNS)
+    covers = "".join(f'<div><div class="thumb"><img src="scenes/{P["key"]}-sm.jpg" alt=""></div>{P["name"]}</div>' for P in PATTERNS)
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Linen Hour — Brand sheet</title>
 <style>{css}
 .bcover {{ page: cover; width:8.5in; height:11in; background:#EDE3D3; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }}
