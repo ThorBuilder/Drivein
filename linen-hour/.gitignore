@@ -1,0 +1,3 @@
+build/preview/
+build/__pycache__/
+build/_tmp_*

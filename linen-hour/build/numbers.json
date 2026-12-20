@@ -1,0 +1,838 @@
+{
+ "card": [
+  {
+   "size": "XS",
+   "bust": [
+    71,
+    76
+   ],
+   "back": 103,
+   "back_cm": 51.5,
+   "front": 45,
+   "front_cm": 22.5,
+   "neck": 35,
+   "neck_cm": 17.5,
+   "shoulder": 34,
+   "shoulder_cm": 17.0,
+   "finished_bust": 103.0,
+   "check": 103.5,
+   "length": 56,
+   "body_rows": 112,
+   "arm": 19,
+   "cuff": 45,
+   "cuff_cm": 22.5,
+   "top": 77,
+   "top_cm": 38.5,
+   "incs": 8,
+   "inc_step": [
+    10,
+    2,
+    12,
+    5
+   ],
+   "inc_rows": [
+    3,
+    13,
+    23,
+    35,
+    47,
+    59,
+    71,
+    83
+   ],
+   "sleeve_rows": 90,
+   "sleeve_len": 46,
+   "metres": 1600,
+   "yards": 1750,
+   "skeins": 7,
+   "upper_arm_ease": null
+  },
+  {
+   "size": "S",
+   "bust": [
+    81,
+    86
+   ],
+   "back": 113,
+   "back_cm": 56.5,
+   "front": 49,
+   "front_cm": 24.5,
+   "neck": 35,
+   "neck_cm": 17.5,
+   "shoulder": 39,
+   "shoulder_cm": 19.5,
+   "finished_bust": 113.0,
+   "check": 112.5,
+   "length": 57,
+   "body_rows": 114,
+   "arm": 20,
+   "cuff": 47,
+   "cuff_cm": 23.5,
+   "top": 83,
+   "top_cm": 41.5,
+   "incs": 9,
+   "inc_step": [
+    8,
+    1,
+    10,
+    7
+   ],
+   "inc_rows": [
+    3,
+    11,
+    21,
+    31,
+    41,
+    51,
+    61,
+    71,
+    81
+   ],
+   "sleeve_rows": 88,
+   "sleeve_len": 45,
+   "metres": 1740,
+   "yards": 1900,
+   "skeins": 8,
+   "upper_arm_ease": null
+  },
+  {
+   "size": "M",
+   "bust": [
+    91.5,
+    96.5
+   ],
+   "back": 123,
+   "back_cm": 61.5,
+   "front": 55,
+   "front_cm": 27.5,
+   "neck": 35,
+   "neck_cm": 17.5,
+   "shoulder": 44,
+   "shoulder_cm": 22.0,
+   "finished_bust": 123.0,
+   "check": 123.5,
+   "length": 58,
+   "body_rows": 116,
+   "arm": 21,
+   "cuff": 49,
+   "cuff_cm": 24.5,
+   "top": 85,
+   "top_cm": 42.5,
+   "incs": 9,
+   "inc_step": [
+    8,
+    2,
+    10,
+    6
+   ],
+   "inc_rows": [
+    3,
+    11,
+    19,
+    29,
+    39,
+    49,
+    59,
+    69,
+    79
+   ],
+   "sleeve_rows": 86,
+   "sleeve_len": 44,
+   "metres": 1880,
+   "yards": 2060,
+   "skeins": 9,
+   "upper_arm_ease": null
+  },
+  {
+   "size": "L",
+   "bust": [
+    101.5,
+    106.5
+   ],
+   "back": 133,
+   "back_cm": 66.5,
+   "front": 59,
+   "front_cm": 29.5,
+   "neck": 37,
+   "neck_cm": 18.5,
+   "shoulder": 48,
+   "shoulder_cm": 24.0,
+   "finished_bust": 133.0,
+   "check": 132.5,
+   "length": 59,
+   "body_rows": 118,
+   "arm": 22,
+   "cuff": 51,
+   "cuff_cm": 25.5,
+   "top": 91,
+   "top_cm": 45.5,
+   "incs": 10,
+   "inc_step": [
+    8,
+    9,
+    10,
+    0
+   ],
+   "inc_rows": [
+    3,
+    11,
+    19,
+    27,
+    35,
+    43,
+    51,
+    59,
+    67,
+    75
+   ],
+   "sleeve_rows": 82,
+   "sleeve_len": 43,
+   "metres": 2020,
+   "yards": 2210,
+   "skeins": 9,
+   "upper_arm_ease": null
+  },
+  {
+   "size": "XL",
+   "bust": [
+    112,
+    117
+   ],
+   "back": 143,
+   "back_cm": 71.5,
+   "front": 65,
+   "front_cm": 32.5,
+   "neck": 37,
+   "neck_cm": 18.5,
+   "shoulder": 53,
+   "shoulder_cm": 26.5,
+   "finished_bust": 143.0,
+   "check": 143.5,
+   "length": 60,
+   "body_rows": 120,
+   "arm": 23,
+   "cuff": 53,
+   "cuff_cm": 26.5,
+   "top": 93,
+   "top_cm": 46.5,
+   "incs": 10,
+   "inc_step": [
+    6,
+    1,
+    8,
+    8
+   ],
+   "inc_rows": [
+    3,
+    9,
+    17,
+    25,
+    33,
+    41,
+    49,
+    57,
+    65,
+    73
+   ],
+   "sleeve_rows": 80,
+   "sleeve_len": 42,
+   "metres": 2170,
+   "yards": 2370,
+   "skeins": 10,
+   "upper_arm_ease": null
+  },
+  {
+   "size": "2X",
+   "bust": [
+    122,
+    127
+   ],
+   "back": 153,
+   "back_cm": 76.5,
+   "front": 69,
+   "front_cm": 34.5,
+   "neck": 39,
+   "neck_cm": 19.5,
+   "shoulder": 57,
+   "shoulder_cm": 28.5,
+   "finished_bust": 153.0,
+   "check": 152.5,
+   "length": 61,
+   "body_rows": 122,
+   "arm": 24.5,
+   "cuff": 55,
+   "cuff_cm": 27.5,
+   "top": 99,
+   "top_cm": 49.5,
+   "incs": 11,
+   "inc_step": [
+    6,
+    6,
+    8,
+    4
+   ],
+   "inc_rows": [
+    3,
+    9,
+    15,
+    21,
+    27,
+    33,
+    39,
+    47,
+    55,
+    63,
+    71
+   ],
+   "sleeve_rows": 78,
+   "sleeve_len": 41,
+   "metres": 2310,
+   "yards": 2530,
+   "skeins": 11,
+   "upper_arm_ease": null
+  },
+  {
+   "size": "3X",
+   "bust": [
+    132,
+    137
+   ],
+   "back": 163,
+   "back_cm": 81.5,
+   "front": 75,
+   "front_cm": 37.5,
+   "neck": 39,
+   "neck_cm": 19.5,
+   "shoulder": 62,
+   "shoulder_cm": 31.0,
+   "finished_bust": 163.0,
+   "check": 163.5,
+   "length": 62,
+   "body_rows": 124,
+   "arm": 26,
+   "cuff": 57,
+   "cuff_cm": 28.5,
+   "top": 105,
+   "top_cm": 52.5,
+   "incs": 12,
+   "inc_step": [
+    6,
+    11,
+    8,
+    0
+   ],
+   "inc_rows": [
+    3,
+    9,
+    15,
+    21,
+    27,
+    33,
+    39,
+    45,
+    51,
+    57,
+    63,
+    69
+   ],
+   "sleeve_rows": 76,
+   "sleeve_len": 40,
+   "metres": 2480,
+   "yards": 2710,
+   "skeins": 11,
+   "upper_arm_ease": null
+  },
+  {
+   "size": "4X",
+   "bust": [
+    142,
+    147
+   ],
+   "back": 173,
+   "back_cm": 86.5,
+   "front": 79,
+   "front_cm": 39.5,
+   "neck": 41,
+   "neck_cm": 20.5,
+   "shoulder": 66,
+   "shoulder_cm": 33.0,
+   "finished_bust": 173.0,
+   "check": 172.5,
+   "length": 63,
+   "body_rows": 126,
+   "arm": 27,
+   "cuff": 59,
+   "cuff_cm": 29.5,
+   "top": 111,
+   "top_cm": 55.5,
+   "incs": 13,
+   "inc_step": [
+    4,
+    4,
+    6,
+    8
+   ],
+   "inc_rows": [
+    3,
+    7,
+    11,
+    15,
+    19,
+    25,
+    31,
+    37,
+    43,
+    49,
+    55,
+    61,
+    67
+   ],
+   "sleeve_rows": 74,
+   "sleeve_len": 39,
+   "metres": 2630,
+   "yards": 2880,
+   "skeins": 12,
+   "upper_arm_ease": null
+  },
+  {
+   "size": "5X",
+   "bust": [
+    152,
+    157
+   ],
+   "back": 183,
+   "back_cm": 91.5,
+   "front": 85,
+   "front_cm": 42.5,
+   "neck": 41,
+   "neck_cm": 20.5,
+   "shoulder": 71,
+   "shoulder_cm": 35.5,
+   "finished_bust": 183.0,
+   "check": 183.5,
+   "length": 64,
+   "body_rows": 130,
+   "arm": 28,
+   "cuff": 61,
+   "cuff_cm": 30.5,
+   "top": 113,
+   "top_cm": 56.5,
+   "incs": 13,
+   "inc_step": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "inc_rows": [
+    3,
+    7,
+    11,
+    15,
+    19,
+    23,
+    29,
+    35,
+    41,
+    47,
+    53,
+    59,
+    65
+   ],
+   "sleeve_rows": 72,
+   "sleeve_len": 38,
+   "metres": 2790,
+   "yards": 3050,
+   "skeins": 13,
+   "upper_arm_ease": null
+  }
+ ],
+ "hat": [
+  {
+   "size": "S",
+   "fits": "51\u201354 cm / 20\u201321\u00bc in",
+   "base": 84,
+   "reps": 14,
+   "crown_rnds": 14,
+   "side_rnds": 15,
+   "brim": [
+    98,
+    112,
+    126,
+    140
+   ],
+   "circ": 52.5,
+   "crown_d": 16.71126902464901,
+   "side_cm": 8.5,
+   "brim_cm": 6.111111111111111,
+   "metres": 250,
+   "yards": 270
+  },
+  {
+   "size": "M",
+   "fits": "55\u201357 cm / 21\u00be\u201322\u00bd in",
+   "base": 90,
+   "reps": 15,
+   "crown_rnds": 15,
+   "side_rnds": 16,
+   "brim": [
+    105,
+    120,
+    135,
+    150
+   ],
+   "circ": 56.25,
+   "crown_d": 17.904931097838226,
+   "side_cm": 9.0,
+   "brim_cm": 6.111111111111111,
+   "metres": 280,
+   "yards": 310
+  },
+  {
+   "size": "L",
+   "fits": "58\u201361 cm / 22\u00be\u201324 in",
+   "base": 96,
+   "reps": 16,
+   "crown_rnds": 16,
+   "side_rnds": 17,
+   "brim": [
+    112,
+    128,
+    144,
+    160
+   ],
+   "circ": 60.0,
+   "crown_d": 19.098593171027442,
+   "side_cm": 9.5,
+   "brim_cm": 6.111111111111111,
+   "metres": 310,
+   "yards": 340
+  }
+ ],
+ "bag": {
+  "base_rnds": 16,
+  "base_sts": 96,
+  "mesh_units": 32,
+  "mesh_rnds": 20,
+  "band_rnds": 6,
+  "handle_ch": 70,
+  "side": 24,
+  "gap": 24,
+  "handle_rnds": 4,
+  "after_handle": 188,
+  "base_d": 20.0,
+  "circ_cm": 64.0,
+  "gap_cm": 16.0,
+  "handle_cm": 46.666666666666664,
+  "metres": 290,
+  "yards": 320
+ },
+ "throw": {
+  "Lap": {
+   "sts": 151,
+   "rows": 220,
+   "w": 100.66666666666667,
+   "l": 129.41176470588235,
+   "seq": [
+    [
+     "A",
+     30
+    ],
+    [
+     "B",
+     4
+    ],
+    [
+     "A",
+     4
+    ],
+    [
+     "B",
+     12
+    ],
+    [
+     "C",
+     4
+    ],
+    [
+     "B",
+     4
+    ],
+    [
+     "C",
+     12
+    ],
+    [
+     "D",
+     4
+    ],
+    [
+     "C",
+     4
+    ],
+    [
+     "D",
+     12
+    ],
+    [
+     "E",
+     4
+    ],
+    [
+     "D",
+     4
+    ],
+    [
+     "E",
+     24
+    ],
+    [
+     "D",
+     4
+    ],
+    [
+     "E",
+     4
+    ],
+    [
+     "D",
+     12
+    ],
+    [
+     "C",
+     4
+    ],
+    [
+     "D",
+     4
+    ],
+    [
+     "C",
+     12
+    ],
+    [
+     "B",
+     4
+    ],
+    [
+     "C",
+     4
+    ],
+    [
+     "B",
+     12
+    ],
+    [
+     "A",
+     4
+    ],
+    [
+     "B",
+     4
+    ],
+    [
+     "A",
+     30
+    ]
+   ],
+   "by_col": {
+    "A": 68,
+    "B": 40,
+    "C": 40,
+    "D": 40,
+    "E": 32
+   },
+   "col_m": {
+    "A": 550,
+    "B": 330,
+    "C": 330,
+    "D": 470,
+    "E": 260
+   },
+   "col_yd": {
+    "A": 600,
+    "B": 360,
+    "C": 360,
+    "D": 510,
+    "E": 280
+   },
+   "total_m": 1940,
+   "border_m": 140
+  },
+  "Throw": {
+   "sts": 187,
+   "rows": 272,
+   "w": 124.66666666666667,
+   "l": 160.0,
+   "seq": [
+    [
+     "A",
+     36
+    ],
+    [
+     "B",
+     4
+    ],
+    [
+     "A",
+     4
+    ],
+    [
+     "B",
+     16
+    ],
+    [
+     "C",
+     4
+    ],
+    [
+     "B",
+     4
+    ],
+    [
+     "C",
+     16
+    ],
+    [
+     "D",
+     4
+    ],
+    [
+     "C",
+     4
+    ],
+    [
+     "D",
+     16
+    ],
+    [
+     "E",
+     4
+    ],
+    [
+     "D",
+     4
+    ],
+    [
+     "E",
+     40
+    ],
+    [
+     "D",
+     4
+    ],
+    [
+     "E",
+     4
+    ],
+    [
+     "D",
+     16
+    ],
+    [
+     "C",
+     4
+    ],
+    [
+     "D",
+     4
+    ],
+    [
+     "C",
+     16
+    ],
+    [
+     "B",
+     4
+    ],
+    [
+     "C",
+     4
+    ],
+    [
+     "B",
+     16
+    ],
+    [
+     "A",
+     4
+    ],
+    [
+     "B",
+     4
+    ],
+    [
+     "A",
+     36
+    ]
+   ],
+   "by_col": {
+    "A": 80,
+    "B": 48,
+    "C": 48,
+    "D": 48,
+    "E": 48
+   },
+   "col_m": {
+    "A": 810,
+    "B": 490,
+    "C": 490,
+    "D": 660,
+    "E": 490
+   },
+   "col_yd": {
+    "A": 890,
+    "B": 540,
+    "C": 540,
+    "D": 720,
+    "E": 540
+   },
+   "total_m": 2940,
+   "border_m": 170
+  }
+ },
+ "cushion": {
+  "sts": 68,
+  "chain": 69,
+  "flap_rows": 42,
+  "front_rows": 64,
+  "rows": 148,
+  "w": 42.5,
+  "flap_cm": 28.0,
+  "front_cm": 42.666666666666664,
+  "l": 98.66666666666667,
+  "overlap_cm": 13.333333333333334,
+  "front_seq": [
+   [
+    "MC",
+    24
+   ],
+   [
+    "CC",
+    2
+   ],
+   [
+    "MC",
+    4
+   ],
+   [
+    "CC",
+    2
+   ],
+   [
+    "MC",
+    4
+   ],
+   [
+    "CC",
+    2
+   ],
+   [
+    "MC",
+    26
+   ]
+  ],
+  "cc_m": 90,
+  "mc_m": 940
+ }
+}
