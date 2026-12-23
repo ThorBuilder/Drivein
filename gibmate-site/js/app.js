@@ -245,9 +245,10 @@
     ['See similar work', 'Photos are good. A past customer you can speak to is better.'], ['Agree dates and payment', 'Settle the start, the finish and when each payment is due.'], ['Keep the messages', 'A written record helps if anyone remembers it differently.']]
     .map(([a, b], i) => `<label for="ck${i}"><input type="checkbox" id="ck${i}"><span><b>${a}</b>${b}</span></label>`).join('');
 
-  $('legal-who').textContent = CONFIG.legalName && CONFIG.address && CONFIG.email
-    ? `GibMate is run by ${CONFIG.legalName}, ${CONFIG.address}. For anything about this policy or your information, email ${CONFIG.email}.`
-    : 'The name, address and email of the business that runs GibMate will be added here before the site opens.';
+  $('legal-who').textContent = 'We are GibMate, a local advertising directory in Gibraltar.'
+    + (CONFIG.legalName ? ` GibMate is a trading name of ${CONFIG.legalName}.` : '')
+    + (CONFIG.address ? ` Write to us at ${CONFIG.address}.` : '')
+    + (CONFIG.email ? ` For anything about this policy or your information, email ${CONFIG.email}.` : ' Our contact details will be added here before the site opens.');
 
   // ---------- pages ----------
   const SECTION = { message: 'home', plans: 'business', joining: 'business', advertise: 'business', featured: 'home', 'your-listing': 'business', 'before-you-hire': 'how-it-works',
