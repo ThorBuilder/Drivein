@@ -13,52 +13,62 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Montserrat:wght@700;800&display=swap">
 <style>
-:root{color-scheme:light;--orange:#f60;--navy:#10213d;--sky:#a5d1fa;--head:Montserrat,"Avenir Next",Verdana,sans-serif;--gut:max(clamp(16px,5vw,72px),calc((100vw - 1240px)/2 + 72px))}
+:root{color-scheme:light;--orange:#f60;--navy:#10213d;--head:Montserrat,"Avenir Next",Verdana,sans-serif;--gut:clamp(16px,4.6vw,110px)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--navy);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--orange);color:var(--navy);font:17px/1.45 "DM Sans",system-ui,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
-h1,h2{font-family:var(--head);font-weight:800;line-height:1.06;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h1{font-size:clamp(38px,4.6vw,66px)}
-h2{font-size:clamp(28px,3.4vw,46px)}
+h1,h2{font-family:var(--head);font-weight:800;line-height:1.06;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(34px,min(4.1vw,8vh),84px)}
+h2{font-size:clamp(17px,1.45vw,24px);line-height:1.2;text-wrap:balance}
 p{margin:0}
-:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:6px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 26px;border:0;border-radius:12px;background:var(--navy);color:#fff;font:700 17px/1.2 "DM Sans",sans-serif;text-decoration:none;cursor:pointer}
-.btn:hover{background:#1f3a66}
-.btn[disabled]{opacity:.6;cursor:default}
-.hero{position:relative;overflow:hidden;min-height:min(760px,86vh);display:flex;align-items:center}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px;border-radius:6px}
+/* Everything fits one screen. It is min-height, not a locked height, so the page can still move when a keyboard opens or text is enlarged. */
+.hero{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;align-items:center}
 .photo{position:absolute;right:0;top:0;width:57%;height:100%;object-fit:cover;object-position:50% 22%}
 .paint{position:absolute;inset:0;width:100%;height:100%;fill:var(--orange)}
 .paint path{animation:roll .55s cubic-bezier(.5,0,.2,1) both}
 .paint path:nth-child(2){animation-delay:.28s}.paint path:nth-child(3){animation-delay:.56s}.paint path:nth-child(4){animation-delay:.84s}
 @keyframes roll{from{transform:translateX(-100%)}}
-.say{position:relative;width:50%;padding:40px 0 40px var(--gut)}
-.logo{width:230px;background:#fff;border-radius:14px;padding:10px 14px;margin-bottom:clamp(28px,6vh,64px)}
-.say p{font-size:clamp(18px,1.6vw,21px);max-width:34ch;margin:20px 0 28px}
-.join{background:var(--sky);padding:clamp(52px,7vw,104px) var(--gut);display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,6vw,96px);align-items:start}
-.join div>p{font-size:clamp(17px,1.5vw,20px);max-width:42ch;margin-top:16px}
-form,.sent{background:#fff;border-radius:22px;padding:clamp(20px,3vw,36px)}
-form>label{display:grid;gap:6px;font-weight:600;margin-bottom:18px}
-input,select{width:100%;min-height:50px;border:2px solid #7a879c;border-radius:10px;background:#fff;color:inherit;padding:8px 12px;font:400 16px/1.4 "DM Sans",sans-serif}
+.say{position:relative;width:calc(43.5vw - var(--gut));max-width:720px;margin-left:var(--gut);padding:20px 0}
+.logo{width:clamp(150px,min(14vw,26vh),230px);background:#fff;border-radius:14px;padding:9px 13px;margin-bottom:clamp(14px,4vh,48px)}
+.say>p{font-size:clamp(17px,1.35vw,22px);margin:clamp(8px,1.8vh,18px) 0 clamp(14px,3.2vh,34px);max-width:34ch}
+form,.sent{background:#fff;border-radius:20px;padding:clamp(16px,1.6vw,28px)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:clamp(9px,1.5vh,16px) 12px}
+form h2,form .btn,.err,.fine,.last{grid-column:1/-1}
+form>label:not(.trap){display:grid;gap:4px;font-weight:600;font-size:15px;line-height:1.3;align-content:end}
+#other:not([hidden])~.last{grid-column:auto}
+input,select{width:100%;height:46px;border:2px solid #7a879c;border-radius:10px;background:#fff;color:inherit;padding:0 10px;font:400 16px/1.2 "DM Sans",sans-serif}
 [aria-invalid=true]{border-color:#8f1d00}
-form .btn{width:100%}
-.err{color:#8f1d00;font-weight:700;margin-bottom:14px}
-.fine{font-size:15px;color:#4c5a72;margin-top:16px}
+.btn{min-height:50px;border:0;border-radius:12px;background:var(--navy);color:#fff;font:700 17px/1.2 "DM Sans",sans-serif;cursor:pointer}
+.btn:hover{background:#1f3a66}
+.btn[disabled]{opacity:.6;cursor:default}
+.err{color:#8f1d00;font-weight:700;font-size:15px;line-height:1.35}
+.fine{font-size:13.5px;line-height:1.35;color:#4c5a72}.fine a{color:inherit}
+.err:not([hidden])~.fine{display:none}
 .trap{position:absolute;left:-9999px}
 [hidden]{display:none!important}
-.sent p{margin-top:12px}
-footer{background:#04396e;color:#fff}
-footer .rock{width:100%;background:#fdf8f2}
-footer div{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between;padding:26px var(--gut)}
-footer div img{width:160px}
+h2 span{display:inline-block}
+.sent h2{font-size:clamp(24px,2.2vw,34px)}.sent p{margin-top:10px}
 @media(max-width:900px){
-  .hero{--ph:min(76vw,44vh,440px);display:block;min-height:0;background:var(--orange)}
-  .photo{position:relative;display:block;width:100%;height:var(--ph);object-position:50% 14%}
-  .paint{inset:auto 0 auto 0;top:calc(var(--ph) - 78px);height:104px;width:150%}
-  .say{width:auto;padding:38px var(--gut) 44px}
-  .logo{width:176px;margin-bottom:24px}
-  .say p{margin:14px 0 22px}
-  .join{grid-template-columns:minmax(0,1fr)}
-  footer .rock{height:min(60vw,360px);object-fit:cover;object-position:0 100%}
+  .hero{--ph:clamp(84px,calc(100svh - 486px),46svh);display:flex;flex-direction:column;align-items:stretch}
+  .photo{position:relative;flex:none;width:100%;height:var(--ph);object-position:50% 14%}
+  .paint{inset:auto 0 auto 0;top:calc(var(--ph) - 34px);height:48px;width:150%}
+  .say{width:auto;max-width:none;margin:0;padding:12px var(--gut) 14px;flex:1;display:flex;flex-direction:column;justify-content:center}
+  .br{display:none}
+  .logo{position:absolute;left:var(--gut);bottom:calc(100% - 2px);width:136px;margin:0;border-radius:11px;padding:7px 10px}
+  h1{font-size:clamp(18px,6.8vw,52px);white-space:nowrap}
+  .say>p{font-size:16px;line-height:1.3;margin:4px 0 11px;max-width:none}.more{display:none}
+  form,.sent{border-radius:16px;padding:13px}form{gap:8px 10px}
+  input,select{height:42px;padding:0 8px}.btn{min-height:46px}.fine{font-size:12.5px}
+}
+@media(max-width:900px) and (max-height:590px){
+  .photo,.paint{display:none}.logo{position:static;width:128px;margin:0 0 9px}.say{padding:8px var(--gut)}.say>p{display:none}h1{margin-bottom:9px}
+  form{gap:6px 10px;padding:11px}input,select{height:39px}form>label:not(.trap){font-size:14px;gap:2px}h2{font-size:16px}
+}
+@media(min-width:901px) and (max-height:760px){
+  .br,.more{display:none}h1{font-size:min(2.95vw,46px);white-space:nowrap}
+  .logo{width:160px;margin-bottom:2.6vh}.say{padding:10px 0}.say>p{margin:4px 0 1.8vh}
+  form{gap:1.1vh 12px;padding:14px 16px}input,select{height:42px}.btn{min-height:46px}h2{font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -73,43 +83,30 @@ footer div img{width:160px}
 <path d="M-10 446H566V448.7H560V450.1H574V451.8H571V453.6H583V456.1H574V459.4H589V462.5H599V465.0H600V467.1H596V468.6H598V472.0H604V475.1H610V477.0H608V480.0H611V483.4H619V486.1H611V489.3H604V491.1H617V493.5H620V495.8H618V499.0H617V501.1H621V504.3H617V505.8H614V507.1H601V510.0H616V511.5H613V512.7H613V515.1H608V517.6H606V520.9H604V522.7H610V524.4H601V526.6H610V528.9H597V532.3H598V534.6H604V536.8H600V540.2H602V543.2H600V545.0H593V548.3H603V549.7H593V551.8H598V553.3H593V556.3H597V557.9H606V561.2H599V563.1H606V564.8H609V567.1H598V568.6H603V570.2H598V572.3H593V574.9H607V576.2H607V577.6H597V579.6H611V580.8H609V582.4H604V584.1H607V587.3H601V589.2H608V591.2H600V594.1H596V595.5H593V598.7H592V601.3H576V603.8H579V604.0H-10ZM574 446.0H578v1.5H574zM581 446.0H604v1.5H581zM564 448.7H597v0.8H564zM588 453.6H596v1.4H588zM579 456.1H604v1.8H579zM592 459.4H595v1.7H592zM602 459.4H605v1.7H602zM613 459.4H628v1.7H613zM601 462.5H614v1.4H601zM621 462.5H638v1.4H621zM598 467.1H605v0.9H598zM601 468.6H608v1.9H601zM609 472.0H616v1.7H609zM621 472.0H630v1.7H621zM634 472.0H652v1.7H634zM619 486.1H628v1.7H619zM623 493.5H656v1.3H623zM663 493.5H672v1.3H663zM676 493.5H691v1.3H676zM619 505.8H627v0.7H619zM610 507.1H629v1.6H610zM619 510.0H668v0.8H619zM620 511.5H634v0.7H620zM619 512.7H667v1.3H619zM669 512.7H744v1.3H669zM748 512.7H766v1.3H748zM611 517.6H621v1.8H611zM610 534.6H618v1.2H610zM605 536.8H631v1.9H605zM606 543.2H615v1.0H606zM610 548.3H626v0.8H610zM633 548.3H667v0.8H633zM671 548.3H684v0.8H671zM610 557.9H660v1.9H610zM607 561.2H630v1.0H607zM638 561.2H652v1.0H638zM611 564.8H614v1.3H611zM623 564.8H629v1.3H623zM607 567.1H637v0.8H607zM606 570.2H613v1.2H606zM618 570.2H625v1.2H618zM630 570.2H639v1.2H630zM596 572.3H644v1.5H596zM611 574.9H618v0.7H611zM624 574.9H643v0.7H624zM645 574.9H666v0.7H645zM610 576.2H626v0.8H610zM606 577.6H618v1.1H606zM613 579.6H637v0.7H613zM645 579.6H648v0.7H645zM652 579.6H665v0.7H652zM613 582.4H621v0.9H613zM626 582.4H682v0.9H626zM614 584.1H619v1.8H614zM624 584.1H628v1.8H624zM637 584.1H642v1.8H637zM612 589.2H633v1.1H612zM604 591.2H627v1.6H604zM601 595.5H611v1.7H601zM615 595.5H624v1.7H615zM629 595.5H636v1.7H629zM594 598.7H612v1.4H594zM585 601.3H589v1.4H585zM597 601.3H644v1.4H597zM651 601.3H654v1.4H651z"/></svg>
     <div class="say">
       <img class="logo" src="logo.svg" alt="GibMate" width="540" height="124">
-      <h1>Coming soon to Gibraltar</h1>
-      <p>One place to find local services, from painters and plumbers to electricians and cleaners.</p>
-      <a class="btn" href="#join">List my business</a>
-    </div>
-  </section>
-
-  <section class="join" id="join">
-    <div>
-      <h2>Run a local business?</h2>
-      <p>Fill this in and we can list you. We’ll get in touch before we open, and you’ll approve your listing before anyone sees it.</p>
-    </div>
-    <div>
+      <h1>Coming soon <br class="br">to Gibraltar</h1>
+      <p>One place to find local services<span class="more">, from painters and plumbers to electricians and cleaners</span>.</p>
       <!-- Netlify collects this form automatically once the site is hosted there. Keep name, method and data-netlify. -->
       <form name="business" method="POST" data-netlify="true" netlify-honeypot="website" novalidate>
         <input type="hidden" name="form-name" value="business">
         <label class="trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+        <h2><span>Run a local business?</span> <span>Fill this in and we can list you.</span></h2>
         <label for="b-name">Business name<input id="b-name" name="business-name" autocomplete="organization" maxlength="80" required></label>
-        <label for="b-service">What do you do?<select id="b-service" name="service" required><option value="">Choose a service</option><option>Painter</option><option>Plumber</option><option>Electrician</option><option>Cleaner</option><option>Wall repairs</option><option>Air conditioning</option><option>Carpenter</option><option>Odd jobs</option><option>Tiling and flooring</option><option>Removals</option><option>Locksmith</option><option>Appliance repairs</option><option>Windows and shutters</option><option>Gardener</option><option>Pest control</option><option>Boat care</option><option>Computer help</option><option>Pet care</option><option>Other</option></select></label>
+        <label for="b-service">What do you do?<select id="b-service" name="service" required><option value="">Choose one</option><option>Painter</option><option>Plumber</option><option>Electrician</option><option>Cleaner</option><option>Wall repairs</option><option>Air conditioning</option><option>Carpenter</option><option>Odd jobs</option><option>Tiling and flooring</option><option>Removals</option><option>Locksmith</option><option>Appliance repairs</option><option>Windows and shutters</option><option>Gardener</option><option>Pest control</option><option>Boat care</option><option>Computer help</option><option>Pet care</option><option>Other</option></select></label>
         <label for="b-other" id="other" hidden>Tell us what you do<input id="b-other" name="other-service" maxlength="80"></label>
         <label for="b-person">Your name<input id="b-person" name="contact-name" autocomplete="name" maxlength="80" required></label>
         <label for="b-phone">Phone or WhatsApp<input id="b-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+350" required></label>
-        <label for="b-email">Email (optional)<input id="b-email" name="email" type="email" autocomplete="email" maxlength="120"></label>
+        <label for="b-email" class="last">Email (optional)<input id="b-email" name="email" type="email" autocomplete="email" maxlength="120"></label>
         <p id="err" class="err" role="alert" hidden></p>
         <button class="btn">Send my details</button>
-        <p class="fine">We’ll only use your details to contact you about being listed on GibMate. To have them deleted, email <a href="mailto:info.gibmate@gmail.com">info.gibmate@gmail.com</a>.</p>
+        <p class="fine">We’ll only use this to contact you about your listing. To have it deleted, email <a href="mailto:info.gibmate@gmail.com">info.gibmate@gmail.com</a>.</p>
       </form>
       <div class="sent" id="sent" tabindex="-1" hidden>
         <h2>Thanks, we’ve got it</h2>
-        <p>We’ll contact you about your listing before GibMate opens.</p>
+        <p>We’ll contact you before GibMate opens, and you’ll approve your listing before anyone sees it.</p>
       </div>
     </div>
   </section>
 </main>
-<footer>
-  <img class="rock" src="rock.webp" alt="Illustration of the Rock and houses by the sea, with a paint roller and a wrench" width="2172" height="724" loading="lazy">
-  <div><img src="logo-white.svg" alt="GibMate" width="540" height="124"><p>Local services in Gibraltar</p></div>
-</footer>
 <script>
 {
   const form = document.querySelector('form'), err = document.getElementById('err'), button = form.querySelector('button'), service = document.getElementById('b-service');
@@ -136,7 +133,7 @@ footer div img{width:160px}
       const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
       if (!r.ok) throw new Error(r.status);
       form.hidden = true; const sent = document.getElementById('sent'); sent.hidden = false; sent.focus();
-    } catch { show('That didn’t send. Please try again in a minute, or email us at info.gibmate@gmail.com.'); }
+    } catch { show('That didn’t send. Try again, or email info.gibmate@gmail.com.'); }
     button.disabled = false; button.textContent = 'Send my details';
   });
 }
