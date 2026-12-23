@@ -97,7 +97,7 @@ footer div img{width:160px}
         <label for="b-email">Email (optional)<input id="b-email" name="email" type="email" autocomplete="email" maxlength="120"></label>
         <p id="err" class="err" role="alert" hidden></p>
         <button class="btn">Send my details</button>
-        <p class="fine">We’ll only use your details to contact you about being listed on GibMate. Ask us to delete them at any time.</p>
+        <p class="fine">We’ll only use your details to contact you about being listed on GibMate. To have them deleted, email <a href="mailto:info.gibmate@gmail.com">info.gibmate@gmail.com</a>.</p>
       </form>
       <div class="sent" id="sent" tabindex="-1" hidden>
         <h2>Thanks, we’ve got it</h2>
@@ -136,7 +136,7 @@ footer div img{width:160px}
       const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
       if (!r.ok) throw new Error(r.status);
       form.hidden = true; const sent = document.getElementById('sent'); sent.hidden = false; sent.focus();
-    } catch { show('That didn’t send. Your details are still here, so please try again in a minute.'); }
+    } catch { show('That didn’t send. Please try again in a minute, or email us at info.gibmate@gmail.com.'); }
     button.disabled = false; button.textContent = 'Send my details';
   });
 }

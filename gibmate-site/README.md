@@ -17,7 +17,7 @@ A static site: no build step, no dependencies. Open it through any web server, e
 
 ## Before launch
 
-1. Set `CONFIG.email` and `CONFIG.whatsapp` in `js/data.js`. Until then, applications and reports can only be copied, not sent.
+1. Applications go to `CONFIG.email` in `js/data.js`. Change it there if the address changes. `CONFIG.whatsapp` is optional and only used for reports.
 2. Replace the sample listings with businesses that have given permission. Set `sample: false` and add `phone` and `whatsapp` (digits only, with country code), then remove the sample note in `index.html`.
 3. Set `CONFIG.legalName` and `CONFIG.address`, which complete the policy page (`#policy`). Have a Gibraltar lawyer check the policy, and keep it true: update it if you add analytics, accounts, reviews or a new supplier.
 4. Payments, business logins, customer reviews and live statistics need a backend. They aren't part of this site yet.

@@ -1,8 +1,8 @@
 // GibMate content. Edit this file to change contact details, trades and listings.
 
-// Fill these in before launch. While they are blank, the site offers "copy" instead of "send".
+// Contact details. Without an email, the site offers "copy" instead of "send".
 const CONFIG = {
-  email: '',     // e.g. where listing applications and reports should go
+  email: 'info.gibmate@gmail.com',     // e.g. where listing applications and reports should go
   legalName: '', // only if GibMate is registered under another name, shown in the policy
   address: '',   // its postal address, shown in the policy
   whatsapp: ''   // GibMate's own number, digits only with country code, e.g. 350XXXXXXXX
