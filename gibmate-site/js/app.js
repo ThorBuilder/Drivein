@@ -89,6 +89,12 @@
 
   // Listings on the same plan take turns: the order shifts by one every hour.
   const rotate = list => { const k = list.length ? Math.floor(Date.now() / 36e5) % list.length : 0; return [...list.slice(k), ...list.slice(0, k)]; };
+  // Homepage adverts: three Premium listings at a time. An unsold place advertises itself.
+  const drawFeatured = () => {
+    const ads = rotate(LISTINGS.filter(l => l.plan === 'premium')).slice(0, 3);
+    $('feat-note').hidden = !ads.some(l => l.sample);
+    $('feat').innerHTML = ads.map(card).join('') + (ads.length < 3 ? '<a class="vacant" href="#advertise"><b>Your business here</b>Get featured on the homepage</a>' : '');
+  };
   const state = { trade: '' };
   const results = () => {
     const area = $('f-area').value, sort = $('f-sort').value, t = trade(state.trade);
@@ -239,7 +245,7 @@
     .map(([a, b], i) => `<label for="ck${i}"><input type="checkbox" id="ck${i}"><span><b>${a}</b>${b}</span></label>`).join('');
 
   // ---------- pages ----------
-  const SECTION = { message: 'home', plans: 'business', joining: 'business', 'your-listing': 'business', 'before-you-hire': 'how-it-works' };
+  const SECTION = { message: 'home', plans: 'business', joining: 'business', advertise: 'business', featured: 'home', 'your-listing': 'business', 'before-you-hire': 'how-it-works' };
   const TITLE = { home: 'GibMate', shortlist: 'Your shortlist', business: 'List your business', 'how-it-works': 'How it works' };
   let first = true;
   const route = () => {
@@ -252,6 +258,7 @@
     else if (!TITLE[view]) view = 'home';
     document.querySelectorAll('.view').forEach(v => { v.hidden = v.dataset.view !== view; });
     if (l) showListing(l);
+    if (view === 'home') drawFeatured();
     if (view === 'find') results();
     if (view === 'shortlist') drawSaved();
     document.title = view === 'home' ? 'GibMate' : `${title || TITLE[view]} | GibMate`;

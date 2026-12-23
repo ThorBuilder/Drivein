@@ -41,9 +41,10 @@
     <div class="hero-text">
       <h1>Need a hand?<br>Get a GibMate.</h1>
       <p>Find a local professional in Gibraltar. See their work and contact them directly.</p>
+      <label for="q" class="ask">What service are you looking for?</label>
       <form class="search" role="search">
-        <label for="q" class="sr">What needs doing?</label>
-        <input id="q" name="q" autocomplete="off" placeholder="Try “leaking tap”" role="combobox" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list">
+        <svg class="glass" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm4.8 11.3L20 20"/></svg>
+        <input id="q" name="q" autocomplete="off" placeholder="Try “electrician”" role="combobox" aria-expanded="false" aria-controls="q-list" aria-autocomplete="list">
         <button class="btn navy">Find a mate</button>
         <ul id="q-list" role="listbox" aria-label="Suggestions" hidden></ul>
       </form>
@@ -51,8 +52,16 @@
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap"><h2>What do you need done?</h2></div>
+  <section class="band featured" id="featured">
+    <div class="wrap">
+      <div class="feat-head"><h2>Featured this hour</h2><a href="#advertise">Advertise here</a></div>
+      <div id="feat" class="cards feat"></div>
+      <p id="feat-note" class="fine">Sample listings, shown while the first local businesses join.</p>
+    </div>
+  </section>
+
+  <section class="band flush">
+    <div class="wrap"><h2>Browse every service</h2></div>
     <div class="wrap trades" id="trade-tiles"></div>
     <div class="wrap more-trades" id="trade-more"></div>
   </section>
@@ -179,9 +188,18 @@
         <article class="pro"><h3>Mate Pro</h3><p class="price"><b>£29.99</b> a month</p><p>Show more, and see what it does for you.</p>
           <ul><li>Everything in Basic</li><li>Up to 20 photos</li><li>Availability and statistics</li><li>Shown above Basic listings</li></ul><button class="btn navy" data-plan="pro">Choose Pro</button></article>
         <article><h3>Mate Premium</h3><p class="price"><b>£59.99</b> a month</p><p>Only three businesses per trade.</p>
-          <ul><li>Everything in Pro</li><li>A turn in the top spot</li><li>Homepage promotion</li><li>Unlimited photos</li></ul><button class="btn line" data-plan="premium">Choose Premium</button></article>
+          <ul><li>Everything in Pro</li><li>A turn in the top spot</li><li>Featured on the homepage</li><li>Unlimited photos</li></ul><button class="btn line" data-plan="premium">Choose Premium</button></article>
       </div>
       <p class="fine">Premium businesses in a trade share the first position equally. All paid placements are labelled “Sponsored”, and no plan changes your customer ratings.</p>
+    </div>
+  </section>
+
+  <section class="band flush" id="advertise">
+    <div class="wrap spot">
+      <div><h2>Be the first name people see</h2>
+        <p class="lead">Premium businesses appear on our homepage, right under the search box. Three show at a time and they change every hour, so everyone gets the same share.</p>
+        <button class="btn navy" data-plan="premium">Get featured for £59.99 a month</button></div>
+      <div class="where" aria-hidden="true"><i class="w-hero"></i><i class="w-ad"></i><i class="w-ad"></i><i class="w-ad"></i><i></i><i></i><i></i></div>
     </div>
   </section>
 
