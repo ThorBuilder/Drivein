@@ -33,7 +33,8 @@ const TRADES = [
   { id: 'pest-control', name: 'Pest control', who: 'pest controllers', one: 'pest controller', words: 'pest pests ant ants cockroach cockroaches mouse mice rat rats wasp wasps bug bugs insects', jobs: ['ants in the kitchen dealt with', 'a cockroach problem treated'] },
   { id: 'boat-care', name: 'Boat care', who: 'boat care mates', one: 'boat care mate', words: 'boat boats yacht hull antifoul antifouling marina engine deck', jobs: ['my boat cleaned', 'the hull antifouled', 'a boat engine serviced'] },
   { id: 'computer-help', name: 'Computer help', who: 'computer helpers', one: 'computer helper', words: 'computer laptop wifi wi fi internet printer pc phone tech router screen', jobs: ['the Wi-Fi sorted out', 'a slow laptop looked at', 'a new printer set up'] },
-  { id: 'pet-care', name: 'Pet care', who: 'pet carers', one: 'pet carer', words: 'pet pets dog dogs cat cats walker walking sitter sitting grooming groomer', jobs: ['my dog walked', 'someone to feed the cat', 'my dog groomed'] }
+  { id: 'pet-care', name: 'Pet care', who: 'pet carers', one: 'pet carer', words: 'pet pets dog dogs cat cats walker walking sitter sitting grooming groomer', jobs: ['my dog walked', 'someone to feed the cat', 'my dog groomed'] },
+  { id: 'other', name: 'Other', who: 'other services', one: 'local business', words: 'other something else different anything', jobs: ['a hand with something different'] }
 ];
 
 // What people actually say, and the trade it means.

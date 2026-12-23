@@ -90,8 +90,8 @@ footer div img{width:160px}
         <input type="hidden" name="form-name" value="business">
         <label class="trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
         <label for="b-name">Business name<input id="b-name" name="business-name" autocomplete="organization" maxlength="80" required></label>
-        <label for="b-service">What do you do?<input id="b-service" name="service" list="services" maxlength="80" placeholder="Electrician" required></label>
-        <datalist id="services"><option>Painter<option>Plumber<option>Electrician<option>Cleaner<option>Wall repairs<option>Air conditioning<option>Carpenter<option>Odd jobs<option>Tiling and flooring<option>Removals<option>Locksmith<option>Appliance repairs<option>Windows and shutters<option>Gardener<option>Pest control<option>Boat care<option>Computer help<option>Pet care</datalist>
+        <label for="b-service">What do you do?<select id="b-service" name="service" required><option value="">Choose a service</option><option>Painter</option><option>Plumber</option><option>Electrician</option><option>Cleaner</option><option>Wall repairs</option><option>Air conditioning</option><option>Carpenter</option><option>Odd jobs</option><option>Tiling and flooring</option><option>Removals</option><option>Locksmith</option><option>Appliance repairs</option><option>Windows and shutters</option><option>Gardener</option><option>Pest control</option><option>Boat care</option><option>Computer help</option><option>Pet care</option><option>Other</option></select></label>
+        <label for="b-other" id="other" hidden>Tell us what you do<input id="b-other" name="other-service" maxlength="80"></label>
         <label for="b-person">Your name<input id="b-person" name="contact-name" autocomplete="name" maxlength="80" required></label>
         <label for="b-phone">Phone or WhatsApp<input id="b-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+350" required></label>
         <label for="b-email">Email (optional)<input id="b-email" name="email" type="email" autocomplete="email" maxlength="120"></label>
@@ -112,7 +112,9 @@ footer div img{width:160px}
 </footer>
 <script>
 {
-  const form = document.querySelector('form'), err = document.getElementById('err'), button = form.querySelector('button');
+  const form = document.querySelector('form'), err = document.getElementById('err'), button = form.querySelector('button'), service = document.getElementById('b-service');
+  const other = () => { document.getElementById('other').hidden = service.value !== 'Other'; if (service.value !== 'Other') document.getElementById('b-other').value = ''; };
+  service.addEventListener('change', other); other();
   const show = (text, field) => {
     form.querySelectorAll('[aria-invalid]').forEach(f => f.removeAttribute('aria-invalid'));
     err.textContent = text; err.hidden = !text;
@@ -120,7 +122,8 @@ footer div img{width:160px}
   };
   const checks = [
     ['b-name', v => v.trim(), 'Add your business name.'],
-    ['b-service', v => v.trim(), 'Tell us what you do.'],
+    ['b-service', v => v, 'Choose a service, or pick Other.'],
+    ['b-other', v => service.value !== 'Other' || v.trim(), 'Tell us what you do.'],
     ['b-person', v => v.trim(), 'Add your name, so we know who to ask for.'],
     ['b-phone', v => v.replace(/\D/g, '').length >= 8, 'Add a phone number with at least 8 digits.'],
     ['b-email', v => !v.trim() || /^\S+@\S+\.\S+$/.test(v.trim()), 'Check your email address, or leave it empty.']

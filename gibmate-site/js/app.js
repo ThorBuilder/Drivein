@@ -204,15 +204,17 @@
 
   // ---------- business ----------
   $('fee').addEventListener('input', () => { const v = '£' + Number($('fee').value).toLocaleString('en-GB'); $('fee-a').textContent = $('fee-b').textContent = v; });
-  $('j-trade').innerHTML = TRADES.map(t => `<option value="${t.id}">${t.name}</option>`).join('') + '<option value="other">Something else</option>';
+  $('j-trade').innerHTML = TRADES.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
   $('j-areas').innerHTML = AREAS.map((a, i) => `<label for="j-a${i}"><input type="checkbox" id="j-a${i}" value="${a}">${a}</label>`).join('');
   const DEFAULT = { painting: 'painter', plumbing: 'tap', 'wall-repairs': 'roller', cleaning: 'shutters' };
   let photo = '';
   const areas = () => [...$('j-areas').querySelectorAll(':checked')].map(c => c.value);
   const preview = () => {
-    const t = trade($('j-trade').value) || { id: 'odd-jobs', name: 'Your service' }, a = areas();
+    const t = trade($('j-trade').value), a = areas(), other = t.id === 'other';
+    $('j-line-l').textContent = other ? 'What’s your service?' : 'What you do, in a few words';
+    $('j-line').placeholder = other ? 'Tell us what you do' : 'Interiors and small wall repairs';
     $('preview').innerHTML = `<img src="${photo || src(DEFAULT[t.id] || 'art-' + t.id)}" alt=""><h3>${esc($('j-name').value.trim() || 'Your business')}</h3>
-      <p>${esc($('j-line').value.trim() || t.name)}</p><p class="free">Free ${esc($('j-free').value.toLowerCase())}</p>
+      <p>${esc($('j-line').value.trim() || (other ? 'Your service' : t.name))}</p><p class="free">Free ${esc($('j-free').value.toLowerCase())}</p>
       <p>${a.length === AREAS.length ? 'Covers all of Gibraltar' : a.length ? 'Covers ' + a.map(esc).join(', ') : 'Your areas go here'}</p><div class="mini"><span>Call</span><span>WhatsApp</span></div>`;
   };
   $('join').addEventListener('input', e => { if (e.target.id !== 'j-text') { $('j-done').hidden = true; preview(); } });
@@ -224,8 +226,8 @@
   });
   $('join').addEventListener('submit', e => {
     e.preventDefault();
-    const bad = !$('j-name').value.trim() ? ['j-name', 'Add your business name.'] : $('j-phone').value.replace(/\D/g, '').length < 8 ? ['j-phone', 'Add a phone number customers can reach, with at least 8 digits.'] : null;
-    ['j-name', 'j-phone'].forEach(id => $(id).setAttribute('aria-invalid', String(!!bad && bad[0] === id)));
+    const bad = !$('j-name').value.trim() ? ['j-name', 'Add your business name.'] : $('j-trade').value === 'other' && !$('j-line').value.trim() ? ['j-line', 'Tell us what your service is.'] : $('j-phone').value.replace(/\D/g, '').length < 8 ? ['j-phone', 'Add a phone number customers can reach, with at least 8 digits.'] : null;
+    ['j-name', 'j-line', 'j-phone'].forEach(id => $(id).setAttribute('aria-invalid', String(!!bad && bad[0] === id)));
     $('j-err').textContent = bad ? bad[1] : '';
     if (bad) return $(bad[0]).focus();
     $('j-text').value = [`Business: ${$('j-name').value.trim()}`, `Trade: ${$('j-trade').selectedOptions[0].text}`, `What we do: ${$('j-line').value.trim() || 'to follow'}`, `Areas: ${areas().join(', ') || 'to follow'}`,
