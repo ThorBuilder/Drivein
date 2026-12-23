@@ -235,6 +235,19 @@ fieldset{border:0;padding:0;margin:18px 0 0}legend{padding:0;font-weight:600}
 .checklist :checked+span{opacity:.75;text-decoration:line-through}
 .rules p{margin:6px 0 26px;max-width:62ch}
 
+.short ul{list-style:none;margin:0;padding:0}
+.short li{padding:16px 0;border-bottom:2px solid #10213d33;max-width:66ch}
+.short b{display:block;font:700 20px/1.3 var(--head);margin-bottom:4px}
+.policy{display:grid;grid-template-columns:1fr 3fr;gap:clamp(24px,5vw,72px);align-items:start}
+.policy nav{position:sticky;top:96px;display:grid}
+.policy nav a{padding:10px 0;font-weight:600}
+.legal{max-width:70ch}
+.legal h2{font-size:clamp(26px,2.6vw,34px);margin:56px 0 14px}
+.legal h3{margin:26px 0 6px}
+.legal p+p,.legal ul+p{margin-top:12px}
+.legal ul{margin:10px 0 0;padding-left:22px}
+.legal li{margin-bottom:6px}
+.agree{font-size:15px;margin-top:20px}
 dialog{border:0;border-radius:22px;padding:28px;width:min(520px,calc(100% - 32px));color:var(--navy)}
 dialog::backdrop{background:#10213db3}
 dialog h2{font-size:27px;padding-right:80px}
@@ -279,6 +292,8 @@ dialog .row{margin-top:16px}
   .steps li::before{grid-row:span 2;font-size:68px;margin:0}
   .plans{grid-template-columns:minmax(0,1fr);gap:12px}
   .plans article,.plans article:first-child,.plans article:last-child{border-radius:20px;padding-block:28px}
+  .policy{grid-template-columns:minmax(0,1fr)}
+  .policy nav{position:static;grid-template-columns:1fr 1fr;column-gap:20px}
   .side,.phone{position:static}
   .prof>*{grid-column:1;grid-row:auto}.side{margin-top:24px}
 }

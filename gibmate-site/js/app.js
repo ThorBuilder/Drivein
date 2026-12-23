@@ -194,6 +194,7 @@
     sendVia = call && number ? `tel:+${number}` : number ? `https://wa.me/${number}?text=` : report && CONFIG.email ? `mailto:${CONFIG.email}?subject=Listing%20report&body=` : '';
     $('c-send').hidden = !sendVia;
     $('c-send').textContent = call ? 'Start the call' : sendVia.startsWith('mailto') ? 'Email GibMate' : 'Open WhatsApp';
+    $('c-deal').hidden = report;
     setSend(); $('contact').showModal();
   };
   const setSend = () => { if (sendVia) $('c-send').href = sendVia.startsWith('tel') ? sendVia : sendVia + encodeURIComponent($('c-text').value); };
@@ -244,9 +245,14 @@
     ['See similar work', 'Photos are good. A past customer you can speak to is better.'], ['Agree dates and payment', 'Settle the start, the finish and when each payment is due.'], ['Keep the messages', 'A written record helps if anyone remembers it differently.']]
     .map(([a, b], i) => `<label for="ck${i}"><input type="checkbox" id="ck${i}"><span><b>${a}</b>${b}</span></label>`).join('');
 
+  $('legal-who').textContent = CONFIG.legalName && CONFIG.address && CONFIG.email
+    ? `GibMate is run by ${CONFIG.legalName}, ${CONFIG.address}. For anything about this policy or your information, email ${CONFIG.email}.`
+    : 'The name, address and email of the business that runs GibMate will be added here before the site opens.';
+
   // ---------- pages ----------
-  const SECTION = { message: 'home', plans: 'business', joining: 'business', advertise: 'business', featured: 'home', 'your-listing': 'business', 'before-you-hire': 'how-it-works' };
-  const TITLE = { home: 'GibMate', shortlist: 'Your shortlist', business: 'List your business', 'how-it-works': 'How it works' };
+  const SECTION = { message: 'home', plans: 'business', joining: 'business', advertise: 'business', featured: 'home', 'your-listing': 'business', 'before-you-hire': 'how-it-works',
+    'what-we-do': 'policy', 'customer-terms': 'policy', 'business-terms': 'policy', responsibility: 'policy', privacy: 'policy', 'policy-contact': 'policy' };
+  const TITLE = { home: 'GibMate', shortlist: 'Your shortlist', business: 'List your business', 'how-it-works': 'How it works', policy: 'Our policy' };
   let first = true;
   const route = () => {
     const h = location.hash.slice(1);

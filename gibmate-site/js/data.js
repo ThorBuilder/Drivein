@@ -3,6 +3,8 @@
 // Fill these in before launch. While they are blank, the site offers "copy" instead of "send".
 const CONFIG = {
   email: '',     // e.g. where listing applications and reports should go
+  legalName: '', // the person or company that runs GibMate, shown in the policy
+  address: '',   // its postal address, shown in the policy
   whatsapp: ''   // GibMate's own number, digits only with country code, e.g. 350XXXXXXXX
 };
 
