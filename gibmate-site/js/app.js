@@ -114,8 +114,8 @@
     missed = '';
     const filtered = area || $('f-week').checked;
     $('results').innerHTML = list.map(card).join('') || (filtered
-      ? `<div class="empty"><h2>Nobody fits those filters</h2><p>Try all of Gibraltar, or include people who are free later.</p><button class="btn navy" type="button" id="clear">Clear filters</button></div>`
-      : `<div class="empty"><h2>No ${esc(t.who)} yet</h2><p>This one’s open for the first listing. If you know a good ${esc(t.one)}, send them our way.</p><div class="row"><button class="btn navy" type="button" id="invite">Copy an invitation</button><a class="btn line" href="#business">List your business</a></div></div>`);
+      ? `<div class="empty"><img class="oops" src="img/monkeys.webp" alt="" width="900" height="645"><h2>Nobody fits those filters</h2><p>Try all of Gibraltar, or include people who are free later.</p><button class="btn navy" type="button" id="clear">Clear filters</button></div>`
+      : `<div class="empty"><img class="oops" src="img/monkeys.webp" alt="" width="900" height="645"><h2>No ${esc(t.who)} yet</h2><p>This one’s open for the first listing. If you know a good ${esc(t.one)}, send them our way.</p><div class="row"><button class="btn navy" type="button" id="invite">Copy an invitation</button><a class="btn line" href="#business">List your business</a></div></div>`);
   };
   ['f-area', 'f-sort', 'f-week'].forEach(id => $(id).addEventListener('change', results));
   $('results').addEventListener('click', e => {
@@ -124,7 +124,7 @@
   });
   const drawSaved = () => {
     $('saved-n').textContent = saved.length; $('saved-n').classList.toggle('on', !!saved.length);
-    $('saved').innerHTML = saved.map(id => card(LISTINGS.find(l => l.id === id))).join('') || `<div class="empty"><h2>Nobody saved yet</h2><p>Tap Save on any listing to keep it here while you compare.</p><a class="btn navy" href="#find">Find a mate</a></div>`;
+    $('saved').innerHTML = saved.map(id => card(LISTINGS.find(l => l.id === id))).join('') || `<div class="empty"><img class="oops" src="img/monkeys.webp" alt="" width="900" height="645"><h2>Nobody saved yet</h2><p>Tap Save on any listing to keep it here while you compare.</p><a class="btn navy" href="#find">Find a mate</a></div>`;
   };
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-save]'); if (!b) return;

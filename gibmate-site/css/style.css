@@ -107,6 +107,19 @@ button,input,select,textarea{font:inherit;color:inherit}
 .steps li::before{content:counter(s);display:block;font:800 88px/1 var(--head);color:var(--orange);letter-spacing:-.05em;margin-bottom:12px}
 .steps p{margin-top:8px}
 
+/* The monkeys */
+.crew{background:var(--sky);color:var(--navy);padding-top:clamp(56px,8vw,112px);overflow:hidden}
+.crew h2{font-size:clamp(38px,6.4vw,88px);line-height:1;letter-spacing:-.04em}
+.crew ul{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,3vw,40px)}
+.crew a{display:flex;flex-direction:column;align-items:center;height:100%;color:inherit;text-decoration:none}
+.crew img{width:100%;height:clamp(300px,36vw,500px);object-fit:contain;object-position:bottom;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.crew a:hover img{transform:rotate(-3deg) scale(1.04)}
+.crew li:nth-child(2) a:hover img{transform:rotate(3deg) scale(1.04)}
+.crew b{display:block;background:var(--navy);color:#fff;border-radius:14px;padding:15px 22px;margin:18px 0 clamp(40px,6vw,80px);text-align:center}
+.crew a:hover b{text-decoration:underline}
+.crew :focus-visible{outline-color:var(--navy)}
+.empty:has(.oops){position:relative;padding-right:min(46%,480px)}
+.empty .oops{position:absolute;right:clamp(16px,3vw,40px);bottom:0;width:min(40%,400px);height:auto}
 .biz-ad{background:var(--navy);color:#fff;display:grid;grid-template-columns:1fr 1fr}
 .biz-ad>img{width:100%;height:100%;max-height:720px;object-fit:cover}
 .biz-ad>div{padding:clamp(48px,7vw,104px) var(--gut);max-width:680px;align-self:center}
@@ -298,6 +311,12 @@ dialog .row{margin-top:16px}
   .prof>*{grid-column:1;grid-row:auto}.side{margin-top:24px}
 }
 @media(max-width:760px){
+  .crew ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);scroll-padding-inline:var(--gut);scrollbar-width:none}
+  .crew ul::-webkit-scrollbar{display:none}
+  .crew li{flex:0 0 74%;scroll-snap-align:start}
+  .crew img{height:330px}
+  .empty:has(.oops){display:flex;flex-direction:column;align-items:flex-start;padding-right:clamp(24px,5vw,56px);padding-bottom:0}
+  .empty .oops{order:1;position:static;width:min(100%,320px);margin:28px auto 0}
   .shore{display:flex;flex-direction:column-reverse}
   .shore>div{position:static;width:auto;padding:48px var(--gut) 20px;text-align:left}
   .shore img{height:min(74vw,440px);object-fit:cover;object-position:0 0}
