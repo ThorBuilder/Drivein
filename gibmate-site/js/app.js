@@ -222,7 +222,7 @@
     if (bad) return $(bad[0]).focus();
     $('j-text').value = [`Business: ${$('j-name').value.trim()}`, `Trade: ${trade($('j-trade').value).name}`, `What we do: ${$('j-line').value.trim() || 'to follow'}`, `Areas: ${areas().join(', ') || 'to follow'}`,
       `Next available: ${$('j-free').value}`, `Phone: ${$('j-phone').value.trim()}`, `Plan: ${$('j-plan').selectedOptions[0].text}`].join('\n');
-    $('j-how').textContent = CONFIG.email ? 'Email it to us and attach your photos. Nothing is published until you’ve approved it.' : 'Online applications aren’t switched on yet, so nothing has been sent. Copy your details to keep them.';
+    $('j-how').textContent = CONFIG.email ? `Send it to ${CONFIG.email} and attach your photos to the email. Nothing goes live, and there’s nothing to pay, until you’ve approved it.` : 'Online applications aren’t switched on yet, so nothing has been sent. Copy your details to keep them.';
     $('j-mail').hidden = !CONFIG.email;
     if (CONFIG.email) $('j-mail').href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('New listing: ' + $('j-name').value.trim())}&body=${encodeURIComponent($('j-text').value)}`;
     $('j-done').hidden = false; $('j-done').focus();
@@ -239,7 +239,7 @@
     .map(([a, b], i) => `<label for="ck${i}"><input type="checkbox" id="ck${i}"><span><b>${a}</b>${b}</span></label>`).join('');
 
   // ---------- pages ----------
-  const SECTION = { message: 'home', plans: 'business', 'your-listing': 'business', 'before-you-hire': 'how-it-works' };
+  const SECTION = { message: 'home', plans: 'business', joining: 'business', 'your-listing': 'business', 'before-you-hire': 'how-it-works' };
   const TITLE = { home: 'GibMate', shortlist: 'Your shortlist', business: 'List your business', 'how-it-works': 'How it works' };
   let first = true;
   const route = () => {

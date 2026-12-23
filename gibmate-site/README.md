@@ -8,6 +8,13 @@ A static site: no build step, no dependencies. Open it through any web server, e
 - `js/app.js`: search, filters, shortlist, messages, listing builder
 - `img/`: logos, photographs (from the portfolio) and the Rock illustration (from the Facebook cover)
 
+## How businesses join
+
+1. They build a listing on the site and email it, with photos, to `CONFIG.email`.
+2. Check the business, its phone number and that the photos are theirs.
+3. Add it to `LISTINGS` in `js/data.js` and send them the listing to approve.
+4. Once they approve, send the monthly payment link for their plan. No more than three Premium businesses per trade.
+
 ## Before launch
 
 1. Set `CONFIG.email` and `CONFIG.whatsapp` in `js/data.js`. Until then, applications and reports can only be copied, not sent.
