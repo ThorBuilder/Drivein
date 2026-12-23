@@ -8,10 +8,6 @@
     get(k, d) { try { return JSON.parse(localStorage.getItem('gibmate-' + k)) ?? d; } catch { return d; } },
     set(k, v) { try { localStorage.setItem('gibmate-' + k, JSON.stringify(v)); } catch { /* private browsing */ } }
   };
-  // The picture that stands for a trade, wherever one appears inside a sentence.
-  const DEFAULT = { painting: 'painter', plumbing: 'wrench', 'wall-repairs': 'roller', cleaning: 'sofa' };
-  const face = id => DEFAULT[id] || 'art-' + id;
-  const swap = (el, name, alt) => { const to = src(name); if (el.getAttribute('src') === to) return; el.src = to; if (alt !== undefined) el.alt = alt; el.parentElement.classList.toggle('art', name.startsWith('art-')); };
   let saved = store.get('saved', []).filter(id => LISTINGS.some(l => l.id === id));
 
   let toastTimer;
@@ -47,8 +43,6 @@
     if (guess) out.push({ text: trade(guess).name, note: 'Best match', go: 'find-' + guess });
     return out.slice(0, 5);
   };
-  // The headline picture follows what you type.
-  $('q').addEventListener('input', () => { const t = findTrade($('q').value); swap($('hero-pic'), t ? face(t) : 'hand', t ? '' : 'A hand gripping a wrench'); });
   let missed = '';
   document.querySelectorAll('.search').forEach(form => {
     const input = form.querySelector('input'), list = form.querySelector('ul');
@@ -110,8 +104,7 @@
       list = Object.keys(RANK).flatMap(p => rotate(list.filter(l => l.plan === p)));
       if (sort === 'free') list.sort((a, b) => FREE.indexOf(a.free) - FREE.indexOf(b.free));
     }
-    $('find-h').textContent = t ? `Find ${t.who}` : 'Find a mate';
-    swap($('find-pic'), t ? face(t.id) : 'mate');
+    $('find-h').textContent = t ? `Find ${t.who} in Gibraltar` : 'Find a mate';
     $('tabs').innerHTML = [['find', 'All trades', !t], ...TRADES.map(x => ['find-' + x.id, x.name, t === x])].map(([h, n, on]) => `<a href="#${h}"${on ? ' aria-current="true"' : ''}>${n}</a>`).join('');
     // Bring the chosen trade into view on phones, without moving the page.
     const on = $('tabs').querySelector('[aria-current]');
@@ -158,7 +151,7 @@
   const message = () => `Hi! I need ${$('m-job').value} in ${$('m-area').value}, ${$('m-when').value}. Could you give me an idea of the price?`;
   const drawMessage = () => {
     const t = trade(jobTrade());
-    swap($('m-pic'), face(t.id));
+    $('m-bubble').textContent = message();
     $('m-go').href = '#find-' + t.id; $('m-go').textContent = 'See ' + t.who;
   };
   ['m-job', 'm-area', 'm-when'].forEach(id => $(id).addEventListener('change', () => { wrote = true; store.set('draft', ['m-job', 'm-area', 'm-when'].map(x => $(x).value)); drawMessage(); }));
@@ -168,11 +161,11 @@
   const showListing = l => {
     const t = trade(l.trades[0]);
     $('listing').innerHTML = `<a class="back" href="#find-${t.id}">All ${esc(t.who)}</a>
-      <h1 class="name">${esc(l.name)}</h1><div class="prof"><div class="gallery">
+      <div class="prof"><div class="gallery">
         <div class="shots" id="shots" tabindex="0" role="group" aria-label="Project photos">${l.photos.map(p => img(p)).join('')}</div>
         <div class="thumbs"${l.photos.length < 2 ? ' hidden' : ''}>${l.photos.map((p, i) => `<button type="button" data-shot="${i}" aria-current="${i === 0}" aria-label="Photo ${i + 1} of ${l.photos.length}"><img src="${src(p)}" alt=""></button>`).join('')}</div></div>
         <aside class="side">${sponsored(l) ? '<span class="tag">Sponsored</span>' : ''}
-        <p class="lead">${esc(l.line)}</p>
+        <h1>${esc(l.name)}</h1><p class="lead">${esc(l.line)}</p>
         <dl><div><dt>Next free</dt><dd>${esc(l.free)}</dd></div><div><dt>Covers</dt><dd>${l.areas.map(esc).join(', ')}</dd></div><div><dt>Speaks</dt><dd>${esc(l.langs)}</dd></div></dl>
         <div class="row"><button class="btn navy" type="button" data-contact="call">Call</button><button class="btn" type="button" data-contact="whatsapp">WhatsApp</button></div>${saveBtn(l)}
         ${l.sample ? `<p class="fine">Sample listing with ${l.img.startsWith('art-') ? 'illustrations' : 'AI-generated photographs'}.</p>` : ''}
@@ -213,13 +206,14 @@
   $('fee').addEventListener('input', () => { const v = '£' + Number($('fee').value).toLocaleString('en-GB'); $('fee-a').textContent = $('fee-b').textContent = v; });
   $('j-trade').innerHTML = TRADES.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
   $('j-areas').innerHTML = AREAS.map((a, i) => `<label for="j-a${i}"><input type="checkbox" id="j-a${i}" value="${a}">${a}</label>`).join('');
+  const DEFAULT = { painting: 'painter', plumbing: 'tap', 'wall-repairs': 'roller', cleaning: 'shutters' };
   let photo = '';
   const areas = () => [...$('j-areas').querySelectorAll(':checked')].map(c => c.value);
   const preview = () => {
     const t = trade($('j-trade').value), a = areas(), other = t.id === 'other';
     $('j-line-l').textContent = other ? 'What’s your service?' : 'What you do, in a few words';
     $('j-line').placeholder = other ? 'Tell us what you do' : 'Interiors and small wall repairs';
-    $('preview').innerHTML = `<img src="${photo || src(face(t.id))}" alt=""><h3>${esc($('j-name').value.trim() || 'Your business')}</h3>
+    $('preview').innerHTML = `<img src="${photo || src(DEFAULT[t.id] || 'art-' + t.id)}" alt=""><h3>${esc($('j-name').value.trim() || 'Your business')}</h3>
       <p>${esc($('j-line').value.trim() || (other ? 'Your service' : t.name))}</p><p class="free">Free ${esc($('j-free').value.toLowerCase())}</p>
       <p>${a.length === AREAS.length ? 'Covers all of Gibraltar' : a.length ? 'Covers ' + a.map(esc).join(', ') : 'Your areas go here'}</p><div class="mini"><span>Call</span><span>WhatsApp</span></div>`;
   };
@@ -247,16 +241,8 @@
   document.querySelectorAll('[data-plan]').forEach(b => b.addEventListener('click', () => { $('j-plan').value = b.dataset.plan; $('your-listing').scrollIntoView(); $('j-name').focus({ preventScroll: true }); }));
 
   // ---------- fixed lists ----------
-  const BIG = { painting: 'big', plumbing: 'long', cleaning: 'long' };
-  $('mosaic').innerHTML = TRADES.map(t => `<a href="#find-${t.id}" class="${BIG[t.id] || ''}${DEFAULT[t.id] ? '' : ' art'}"><img src="${src({ cleaning: 'room', plumbing: 'tap' }[t.id] || face(t.id))}" alt="" loading="lazy"><span>${t.name}</span></a>`).join('');
-  const COLOURS = [['Terracotta', '#d6704a'], ['Olive', '#8d9a63'], ['Harbour blue', '#28547a'], ['Lemon', '#f0c95a'], ['Limestone', '#e6dfd2']];
-  $('swatches').innerHTML = COLOURS.map(([n, c], i) => `<button type="button" aria-pressed="${!i}" data-c="${c}"><i style="background:${c}"></i>${n}</button>`).join('');
-  $('coat').style.backgroundColor = COLOURS[0][1];
-  $('swatches').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    $('coat').style.backgroundColor = b.dataset.c;
-    $('swatches').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  });
+  $('trade-tiles').innerHTML = [['painting', 'painter'], ['plumbing', 'tap'], ['wall-repairs', 'roller'], ['cleaning', 'room']].map(([t, p]) => `<a href="#find-${t}">${img(p, 'loading="lazy"')}<span>${trade(t).name}</span></a>`).join('');
+  $('trade-more').innerHTML = TRADES.filter(t => !DEFAULT[t.id]).map(t => `<a href="#find-${t.id}"><img src="${src('art-' + t.id)}" alt="" loading="lazy">${t.name}</a>`).join('');
   $('checklist').innerHTML = [['Get the price in writing', 'Ask what’s included, and whether materials are extra.'], ['Ask about insurance', 'If something breaks, you want to know who covers it.'], ['Ask if they’re licensed to trade', 'A business should be able to show you its Gibraltar licence. For electrical or gas work, ask about qualifications too.'],
     ['See similar work', 'Photos are good. A past customer you can speak to is better.'], ['Agree dates and payment', 'Settle the start, the finish and when each payment is due.'], ['Keep the messages', 'A written record helps if anyone remembers it differently.']]
     .map(([a, b], i) => `<label for="ck${i}"><input type="checkbox" id="ck${i}"><span><b>${a}</b>${b}</span></label>`).join('');
@@ -267,7 +253,7 @@
     + (CONFIG.email ? ` For anything about this policy or your information, email ${CONFIG.email}.` : ' Our contact details will be added here before the site opens.');
 
   // ---------- pages ----------
-  const SECTION = { message: 'home', plans: 'business', joining: 'business', advertise: 'business', featured: 'home', services: 'home', colour: 'home', 'your-listing': 'business', 'before-you-hire': 'how-it-works',
+  const SECTION = { message: 'home', plans: 'business', joining: 'business', advertise: 'business', featured: 'home', 'your-listing': 'business', 'before-you-hire': 'how-it-works',
     'what-we-do': 'policy', 'customer-terms': 'policy', 'business-terms': 'policy', responsibility: 'policy', privacy: 'policy', 'policy-contact': 'policy' };
   const TITLE = { home: 'GibMate', shortlist: 'Your shortlist', business: 'List your business', 'how-it-works': 'How it works', policy: 'Our policy' };
   let first = true;
@@ -281,7 +267,7 @@
     else if (!TITLE[view]) view = 'home';
     document.querySelectorAll('.view').forEach(v => { v.hidden = v.dataset.view !== view; });
     if (l) showListing(l);
-    if (view === 'home') { drawFeatured(); swap($('hero-pic'), 'hand', 'A hand gripping a wrench'); }
+    if (view === 'home') drawFeatured();
     if (view === 'find') results();
     if (view === 'shortlist') drawSaved();
     document.title = view === 'home' ? 'GibMate' : `${title || TITLE[view]} | GibMate`;
