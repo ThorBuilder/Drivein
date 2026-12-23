@@ -62,11 +62,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .search li span{color:var(--mute)}
 .search li[aria-selected=true],.search li:hover{background:var(--sky-pale)}
 
-/* problems: the everyday list, set large */
-.problems{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
-.problems a{font-family:var(--head);font-weight:700;font-size:clamp(17px,2vw,26px);line-height:1.2;letter-spacing:-.01em;text-decoration:none;padding:.55em .8em;border-radius:12px;background:var(--grey)}
-.problems a:hover,.problems a:focus-visible{background:var(--orange)}
-.trades{display:grid;grid-template-columns:1.35fr 1fr 1fr;grid-template-rows:260px 260px;gap:14px}
+.trades{margin-top:32px;display:grid;grid-template-columns:1.35fr 1fr 1fr;grid-template-rows:260px 260px;gap:14px}
 .trades a{position:relative;border-radius:18px;overflow:hidden;color:#fff;text-decoration:none;background:var(--navy)}
 .trades a:first-child{grid-row:span 2}
 .trades a:last-child{grid-column:span 2}

@@ -232,7 +232,6 @@
   document.querySelectorAll('[data-plan]').forEach(b => b.addEventListener('click', () => { $('j-plan').value = b.dataset.plan; $('your-listing').scrollIntoView(); $('j-name').focus({ preventScroll: true }); }));
 
   // ---------- fixed lists ----------
-  $('problems').innerHTML = PROBLEMS.map(([p, t]) => `<a href="#find-${t}">${esc(p)}</a>`).join('');
   $('trade-tiles').innerHTML = [['painting', 'painter'], ['plumbing', 'tap'], ['wall-repairs', 'roller'], ['cleaning', 'room']].map(([t, p]) => `<a href="#find-${t}">${img(p, 'loading="lazy"')}<span>${trade(t).name}</span></a>`).join('');
   $('trade-more').innerHTML = TRADES.filter(t => !DEFAULT[t.id]).map(t => `<a href="#find-${t.id}"><img src="${src('art-' + t.id)}" alt="" loading="lazy">${t.name}</a>`).join('');
   $('checklist').innerHTML = [['Get the price in writing', 'Ask what’s included, and whether materials are extra.'], ['Ask about insurance', 'If something breaks, you want to know who covers it.'], ['Ask if they’re licensed to trade', 'A business should be able to show you its Gibraltar licence. For electrical or gas work, ask about qualifications too.'],
