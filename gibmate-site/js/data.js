@@ -12,24 +12,35 @@ const AREAS = ['Town Area', 'Westside', 'Ocean Village', 'Upper Town', 'South Di
 const TRADES = [
   { id: 'painting', name: 'Painting', who: 'painters', one: 'painter', words: 'paint painter painting decorate decorator decorating wallpaper ceiling colour room walls shutters',
     jobs: ['a room painted', 'a ceiling repainted', 'my shutters painted', 'wallpaper hung'] },
-  { id: 'plumbing', name: 'Plumbing', who: 'plumbers', one: 'plumber', words: 'plumb plumber plumbing tap leak leaking drip dripping toilet flush sink drain blocked shower boiler water heater pipe washing machine',
+  { id: 'plumbing', name: 'Plumbing', who: 'plumbers', one: 'plumber', words: 'plumb plumber plumbing tap leak leaking drip dripping toilet flush sink drain blocked shower boiler water heater pipe',
     jobs: ['a leaking tap fixed', 'a blocked sink cleared', 'a toilet that won’t stop running fixed', 'a new shower fitted'] },
+  { id: 'electrical', name: 'Electrical', who: 'electricians', one: 'electrician', words: 'electric electrician electrical socket light lights fuse trip tripping wiring power plug switch', jobs: ['a new socket fitted', 'the lights that keep tripping looked at', 'new ceiling lights fitted'] },
   { id: 'wall-repairs', name: 'Wall repairs', who: 'wall repairers', one: 'wall repairer', words: 'wall walls repair crack cracked hole plaster plasterer plastering damp mould ceiling peeling',
     jobs: ['a cracked wall repaired', 'a hole in the wall filled', 'a damp patch looked at', 'a ceiling replastered'] },
   { id: 'cleaning', name: 'Cleaning', who: 'cleaners', one: 'cleaner', words: 'clean cleaner cleaning deep tenancy oven windows window carpet home house',
     jobs: ['my home cleaned every week', 'an end-of-tenancy clean', 'the windows cleaned', 'a deep clean'] },
-  { id: 'electrical', name: 'Electrical', who: 'electricians', one: 'electrician', words: 'electric electrician electrical socket light lights fuse trip tripping wiring power', jobs: ['a new socket fitted', 'a light that keeps tripping looked at'] },
   { id: 'air-conditioning', name: 'Air conditioning', who: 'air conditioning engineers', one: 'air conditioning engineer', words: 'air con aircon conditioning ac cooling heating unit hot', jobs: ['an air conditioning unit serviced', 'an air conditioning unit fitted'] },
   { id: 'carpentry', name: 'Carpentry', who: 'carpenters', one: 'carpenter', words: 'carpenter carpentry wood door doors shelf shelves wardrobe cupboard kitchen sticking', jobs: ['a sticking door fixed', 'some shelves built'] },
-  { id: 'odd-jobs', name: 'Odd jobs', who: 'odd-job mates', one: 'odd-job mate', words: 'odd job jobs handyman flat pack furniture assemble tv mount hang picture curtain blinds', jobs: ['some flat-pack furniture put together', 'a TV put on the wall'] }
+  { id: 'odd-jobs', name: 'Odd jobs', who: 'odd-job mates', one: 'odd-job mate', words: 'odd job jobs handyman flat pack furniture assemble tv mount hang picture curtain blinds', jobs: ['some flat-pack furniture put together', 'a TV put on the wall'] },
+  { id: 'tiling', name: 'Tiling and flooring', who: 'tilers and floor layers', one: 'tiler or floor layer', words: 'tile tiles tiler tiling floor floors flooring grout laminate parquet', jobs: ['some loose tiles fixed', 'a floor laid', 'the bathroom regrouted'] },
+  { id: 'removals', name: 'Removals', who: 'removal teams', one: 'removal team', words: 'move moving removal removals van man storage boxes flat house transport', jobs: ['help moving flat', 'a sofa moved', 'some old furniture taken away'] },
+  { id: 'locksmiths', name: 'Locksmiths', who: 'locksmiths', one: 'locksmith', words: 'lock locks locked locksmith key keys out', jobs: ['a lock changed', 'a stiff lock fixed', 'to get back into my flat'] },
+  { id: 'appliance-repairs', name: 'Appliance repairs', who: 'appliance repairers', one: 'appliance repairer', words: 'appliance appliances washing machine fridge freezer dishwasher dryer cooker hob oven broken', jobs: ['my washing machine repaired', 'a fridge looked at', 'a dishwasher repaired'] },
+  { id: 'windows-and-shutters', name: 'Windows and shutters', who: 'window and shutter fitters', one: 'window and shutter fitter', words: 'window windows shutter shutters blind blinds awning glass glazing glazier persiana persianas', jobs: ['a stuck shutter fixed', 'a window repaired', 'new blinds fitted'] },
+  { id: 'gardening', name: 'Gardening', who: 'gardeners', one: 'gardener', words: 'garden gardener gardening plant plants tree hedge patio terrace balcony grass', jobs: ['the patio tidied up', 'some planters looked after', 'a tree cut back'] },
+  { id: 'pest-control', name: 'Pest control', who: 'pest controllers', one: 'pest controller', words: 'pest pests ant ants cockroach cockroaches mouse mice rat rats wasp wasps bug bugs insects', jobs: ['ants in the kitchen dealt with', 'a cockroach problem treated'] },
+  { id: 'boat-care', name: 'Boat care', who: 'boat care mates', one: 'boat care mate', words: 'boat boats yacht hull antifoul antifouling marina engine deck', jobs: ['my boat cleaned', 'the hull antifouled', 'a boat engine serviced'] },
+  { id: 'computer-help', name: 'Computer help', who: 'computer helpers', one: 'computer helper', words: 'computer laptop wifi wi fi internet printer pc phone tech router screen', jobs: ['the Wi-Fi sorted out', 'a slow laptop looked at', 'a new printer set up'] },
+  { id: 'pet-care', name: 'Pet care', who: 'pet carers', one: 'pet carer', words: 'pet pets dog dogs cat cats walker walking sitter sitting grooming groomer', jobs: ['my dog walked', 'someone to feed the cat', 'my dog groomed'] }
 ];
 
 // What people actually say, and the trade it means.
 const PROBLEMS = [
-  ['Leaking tap', 'plumbing'], ['Damp patch', 'wall-repairs'], ['Tired living room', 'painting'], ['Moving out on Friday', 'cleaning'],
-  ['Blocked sink', 'plumbing'], ['Crack in the wall', 'wall-repairs'], ['Peeling ceiling', 'painting'], ['Toilet won’t stop running', 'plumbing'],
-  ['Hole behind the door', 'wall-repairs'], ['Oven needs a deep clean', 'cleaning'], ['Sun-bleached shutters', 'painting'],
-  ['Lights keep tripping', 'electrical'], ['Air con not cooling', 'air-conditioning'], ['Door sticking', 'carpentry'], ['TV to go on the wall', 'odd-jobs']
+  ['Leaking tap', 'plumbing'], ['Lights keep tripping', 'electrical'], ['Damp patch', 'wall-repairs'], ['Tired living room', 'painting'],
+  ['Moving out on Friday', 'removals'], ['Locked out', 'locksmiths'], ['Blocked sink', 'plumbing'], ['Washing machine won’t spin', 'appliance-repairs'],
+  ['Crack in the wall', 'wall-repairs'], ['Oven needs a deep clean', 'cleaning'], ['Air con not cooling', 'air-conditioning'], ['Stuck shutter', 'windows-and-shutters'],
+  ['Loose bathroom tile', 'tiling'], ['Wi-Fi keeps dropping', 'computer-help'], ['TV to go on the wall', 'odd-jobs'], ['Ants in the kitchen', 'pest-control'],
+  ['Door sticking', 'carpentry']
 ];
 
 // Sample listings. Replace each with a real business that has given permission, and set sample:false.
@@ -47,6 +58,10 @@ const LISTINGS = [
     about: 'Showers, baths and water heaters, fitted and repaired. Small bathrooms in older buildings are a speciality.', does: ['Shower fitting', 'Water heaters', 'Low water pressure', 'Bathroom refits'] },
   { id: 'dani-repairs', name: 'Dani Repairs', trades: ['plumbing', 'odd-jobs'], line: 'Small plumbing and odd jobs', plan: 'basic', free: 'This week', areas: ['Westside', 'Town Area', 'Ocean Village'], img: 'tap', photos: ['tap', 'wrench'], langs: 'English and Spanish',
     about: 'One visit for the list on your fridge: the tap, the shelf, the curtain rail and the thing behind the washing machine.', does: ['Tap washers', 'Shelves and rails', 'Flat-pack furniture', 'Sealing baths and sinks'] },
+  { id: 'luca-electrics', name: 'Luca Electrics', trades: ['electrical'], line: 'Sockets, lights and fault finding', plan: 'pro', free: 'This week', areas: ['Town Area', 'Westside', 'Ocean Village', 'Upper Town', 'South District'], img: 'art-electrical', photos: ['art-electrical'], langs: 'English and Spanish',
+    about: 'Luca finds out why it keeps tripping before replacing anything. You get told what’s wrong and what it costs before the work starts.', does: ['Fault finding', 'New sockets and switches', 'Indoor and outdoor lighting', 'Fuse boards'] },
+  { id: 'marisol-lighting', name: 'Marisol Lighting', trades: ['electrical', 'air-conditioning'], line: 'Lighting and air conditioning', plan: 'basic', free: 'Next week', areas: ['Eastside', 'Catalan Bay', 'South District', 'Europa Point'], img: 'art-air-conditioning', photos: ['art-air-conditioning', 'art-electrical'], langs: 'English and Spanish',
+    about: 'Lighting for small rooms and terraces, plus servicing for air conditioning before the summer.', does: ['Ceiling and terrace lights', 'Air conditioning servicing', 'Dimmers and timers', 'Extractor fans'] },
   { id: 'smooth-walls', name: 'Smooth Walls', trades: ['wall-repairs'], line: 'Cracks, holes and plaster', plan: 'pro', free: 'This week', areas: ['Upper Town', 'Town Area', 'South District', 'Eastside'], img: 'roller', photos: ['roller', 'painter', 'frame'], langs: 'English and Spanish',
     about: 'Cracks cut out and filled properly, so they do not come back through the paint. Leaves the wall ready for you or your painter.', does: ['Crack repairs', 'Holes from fittings and doors', 'Skimming', 'Damp-damaged plaster'] },
   { id: 'clara-cleans', name: 'Clara Cleans', trades: ['cleaning'], line: 'Weekly homes and end of tenancy', plan: 'pro', free: 'Next week', areas: ['Ocean Village', 'Westside', 'Eastside', 'Town Area'], img: 'sofa', photos: ['sofa', 'room', 'lemons'], langs: 'English and Spanish',
@@ -58,5 +73,6 @@ const LISTINGS = [
 const PHOTO_ALT = {
   mate: 'A smiling painter in a navy T-shirt holding a roller, with the Rock behind', painter: 'A painter rolling deep teal paint onto a white wall', room: 'A finished living room with a teal wall and a tan sofa',
   tap: 'A hand tightening the base of a kitchen tap with a wrench', roller: 'A roller leaving a teal edge on a white wall', sofa: 'A tan sofa with a folded throw', shutters: 'White shutters opening onto a balcony',
-  frame: 'A framed picture on a teal wall', wrench: 'A hand holding an adjustable wrench', spout: 'A chrome kitchen tap', window: 'The Rock seen through a freshly painted window', lemons: 'A clean worktop with a bowl of lemons'
+  frame: 'A framed picture on a teal wall', wrench: 'A hand holding an adjustable wrench', spout: 'A chrome kitchen tap', window: 'The Rock seen through a freshly painted window', lemons: 'A clean worktop with a bowl of lemons',
+  'art-electrical': 'Illustration of a light bulb', 'art-air-conditioning': 'Illustration of an air conditioning unit'
 };

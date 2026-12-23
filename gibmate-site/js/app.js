@@ -2,7 +2,8 @@
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const trade = id => TRADES.find(t => t.id === id);
-  const img = (n, extra = '') => `<img src="img/${n}.webp" alt="${esc(PHOTO_ALT[n] || '')}" ${extra}>`;
+  const src = n => `img/${n}.${n.startsWith('art-') ? 'svg' : 'webp'}`;
+  const img = (n, extra = '') => `<img src="${src(n)}" alt="${esc(PHOTO_ALT[n] || '')}" ${extra}>`;
   const store = {
     get(k, d) { try { return JSON.parse(localStorage.getItem('gibmate-' + k)) ?? d; } catch { return d; } },
     set(k, v) { try { localStorage.setItem('gibmate-' + k, JSON.stringify(v)); } catch { /* private browsing */ } }
@@ -108,7 +109,7 @@
     const filtered = area || $('f-week').checked;
     $('results').innerHTML = list.map(card).join('') || (filtered
       ? `<div class="empty"><h2>Nobody fits those filters</h2><p>Try all of Gibraltar, or include people who are free later.</p><button class="btn navy" type="button" id="clear">Clear filters</button></div>`
-      : `<div class="empty"><h2>No ${esc(t.who)} yet</h2><p>We’re starting with painting, plumbing and wall repairs. If you know a good ${esc(t.one)}, send them our way.</p><div class="row"><button class="btn navy" type="button" id="invite">Copy an invitation</button><a class="btn line" href="#business">I’m ${/^[aeio]/.test(t.one) ? 'an' : 'a'} ${esc(t.one)}</a></div></div>`);
+      : `<div class="empty"><h2>No ${esc(t.who)} yet</h2><p>This one’s open for the first listing. If you know a good ${esc(t.one)}, send them our way.</p><div class="row"><button class="btn navy" type="button" id="invite">Copy an invitation</button><a class="btn line" href="#business">List your business</a></div></div>`);
   };
   ['f-area', 'f-sort', 'f-week'].forEach(id => $(id).addEventListener('change', results));
   $('results').addEventListener('click', e => {
@@ -131,9 +132,9 @@
   });
 
   // ---------- message builder ----------
-  const jobs = TRADES.slice(0, 4).flatMap(t => t.jobs.map(j => [j, t.id]));
+  const jobs = TRADES.flatMap(t => t.jobs.map(j => [j, t.id]));
   const options = list => list.map(x => `<option>${esc(x)}</option>`).join('');
-  $('m-job').innerHTML = TRADES.slice(0, 4).map(t => `<optgroup label="${t.name}">${options(t.jobs)}</optgroup>`).join('');
+  $('m-job').innerHTML = TRADES.map(t => `<optgroup label="${t.name}">${options(t.jobs)}</optgroup>`).join('');
   $('m-area').innerHTML = options(AREAS);
   $('f-area').insertAdjacentHTML('beforeend', options(AREAS));
   $('m-job').value = 'a leaking tap fixed'; $('m-area').value = 'South District';
@@ -156,12 +157,12 @@
     $('listing').innerHTML = `<a class="back" href="#find-${t.id}">All ${esc(t.who)}</a>
       <div class="prof"><div class="gallery">
         <div class="shots" id="shots" tabindex="0" role="group" aria-label="Project photos">${l.photos.map(p => img(p)).join('')}</div>
-        <div class="thumbs">${l.photos.map((p, i) => `<button type="button" data-shot="${i}" aria-current="${i === 0}" aria-label="Photo ${i + 1} of ${l.photos.length}"><img src="img/${p}.webp" alt=""></button>`).join('')}</div></div>
+        <div class="thumbs"${l.photos.length < 2 ? ' hidden' : ''}>${l.photos.map((p, i) => `<button type="button" data-shot="${i}" aria-current="${i === 0}" aria-label="Photo ${i + 1} of ${l.photos.length}"><img src="${src(p)}" alt=""></button>`).join('')}</div></div>
         <aside class="side">${sponsored(l) ? '<span class="tag">Sponsored</span>' : ''}
         <h1>${esc(l.name)}</h1><p class="lead">${esc(l.line)}</p>
         <dl><div><dt>Next free</dt><dd>${esc(l.free)}</dd></div><div><dt>Covers</dt><dd>${l.areas.map(esc).join(', ')}</dd></div><div><dt>Speaks</dt><dd>${esc(l.langs)}</dd></div></dl>
         <div class="row"><button class="btn navy" type="button" data-contact="call">Call</button><button class="btn" type="button" data-contact="whatsapp">WhatsApp</button></div>${saveBtn(l)}
-        ${l.sample ? '<p class="fine">Sample listing with AI-generated photographs.</p>' : ''}
+        ${l.sample ? `<p class="fine">Sample listing with ${l.img.startsWith('art-') ? 'illustrations' : 'AI-generated photographs'}.</p>` : ''}
         <button class="report" type="button" data-contact="report">Report a problem</button></aside>
         <div class="details"><section><h2>About</h2><p>${esc(l.about)}</p></section>
         <section><h2>What they do</h2><ul>${l.does.map(d => `<li>${esc(d)}</li>`).join('')}</ul></section>
@@ -196,14 +197,14 @@
 
   // ---------- business ----------
   $('fee').addEventListener('input', () => { const v = '£' + Number($('fee').value).toLocaleString('en-GB'); $('fee-a').textContent = $('fee-b').textContent = v; });
-  $('j-trade').innerHTML = TRADES.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
+  $('j-trade').innerHTML = TRADES.map(t => `<option value="${t.id}">${t.name}</option>`).join('') + '<option value="other">Something else</option>';
   $('j-areas').innerHTML = AREAS.map((a, i) => `<label for="j-a${i}"><input type="checkbox" id="j-a${i}" value="${a}">${a}</label>`).join('');
   const DEFAULT = { painting: 'painter', plumbing: 'tap', 'wall-repairs': 'roller', cleaning: 'shutters' };
   let photo = '';
   const areas = () => [...$('j-areas').querySelectorAll(':checked')].map(c => c.value);
   const preview = () => {
-    const t = trade($('j-trade').value), a = areas();
-    $('preview').innerHTML = `<img src="${photo || `img/${DEFAULT[t.id] || 'window'}.webp`}" alt=""><h3>${esc($('j-name').value.trim() || 'Your business')}</h3>
+    const t = trade($('j-trade').value) || { id: 'odd-jobs', name: 'Your service' }, a = areas();
+    $('preview').innerHTML = `<img src="${photo || src(DEFAULT[t.id] || 'art-' + t.id)}" alt=""><h3>${esc($('j-name').value.trim() || 'Your business')}</h3>
       <p>${esc($('j-line').value.trim() || t.name)}</p><p class="free">Free ${esc($('j-free').value.toLowerCase())}</p>
       <p>${a.length === AREAS.length ? 'Covers all of Gibraltar' : a.length ? 'Covers ' + a.map(esc).join(', ') : 'Your areas go here'}</p><div class="mini"><span>Call</span><span>WhatsApp</span></div>`;
   };
@@ -220,7 +221,7 @@
     ['j-name', 'j-phone'].forEach(id => $(id).setAttribute('aria-invalid', String(!!bad && bad[0] === id)));
     $('j-err').textContent = bad ? bad[1] : '';
     if (bad) return $(bad[0]).focus();
-    $('j-text').value = [`Business: ${$('j-name').value.trim()}`, `Trade: ${trade($('j-trade').value).name}`, `What we do: ${$('j-line').value.trim() || 'to follow'}`, `Areas: ${areas().join(', ') || 'to follow'}`,
+    $('j-text').value = [`Business: ${$('j-name').value.trim()}`, `Trade: ${$('j-trade').selectedOptions[0].text}`, `What we do: ${$('j-line').value.trim() || 'to follow'}`, `Areas: ${areas().join(', ') || 'to follow'}`,
       `Next available: ${$('j-free').value}`, `Phone: ${$('j-phone').value.trim()}`, `Plan: ${$('j-plan').selectedOptions[0].text}`].join('\n');
     $('j-how').textContent = CONFIG.email ? `Send it to ${CONFIG.email} and attach your photos to the email. Nothing goes live, and there’s nothing to pay, until you’ve approved it.` : 'Online applications aren’t switched on yet, so nothing has been sent. Copy your details to keep them.';
     $('j-mail').hidden = !CONFIG.email;
@@ -233,8 +234,8 @@
   // ---------- fixed lists ----------
   $('problems').innerHTML = PROBLEMS.map(([p, t]) => `<a href="#find-${t}">${esc(p)}</a>`).join('');
   $('trade-tiles').innerHTML = [['painting', 'painter'], ['plumbing', 'tap'], ['wall-repairs', 'roller'], ['cleaning', 'room']].map(([t, p]) => `<a href="#find-${t}">${img(p, 'loading="lazy"')}<span>${trade(t).name}</span></a>`).join('');
-  $('trade-more').innerHTML = '<span>Coming next:</span>' + TRADES.slice(4).map(t => `<a href="#find-${t.id}">${t.name}</a>`).join('');
-  $('checklist').innerHTML = [['Get the price in writing', 'Ask what’s included, and whether materials are extra.'], ['Ask about insurance', 'If something breaks, you want to know who covers it.'], ['Ask if they’re licensed to trade', 'A business should be able to show you its Gibraltar licence.'],
+  $('trade-more').innerHTML = TRADES.filter(t => !DEFAULT[t.id]).map(t => `<a href="#find-${t.id}"><img src="${src('art-' + t.id)}" alt="" loading="lazy">${t.name}</a>`).join('');
+  $('checklist').innerHTML = [['Get the price in writing', 'Ask what’s included, and whether materials are extra.'], ['Ask about insurance', 'If something breaks, you want to know who covers it.'], ['Ask if they’re licensed to trade', 'A business should be able to show you its Gibraltar licence. For electrical or gas work, ask about qualifications too.'],
     ['See similar work', 'Photos are good. A past customer you can speak to is better.'], ['Agree dates and payment', 'Settle the start, the finish and when each payment is due.'], ['Keep the messages', 'A written record helps if anyone remembers it differently.']]
     .map(([a, b], i) => `<label for="ck${i}"><input type="checkbox" id="ck${i}"><span><b>${a}</b>${b}</span></label>`).join('');
 
