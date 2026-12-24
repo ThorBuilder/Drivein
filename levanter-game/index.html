@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Levanter</title>
+<meta name="claude:search" content="An open-world crime game set in Gibraltar in 1995, in the style of Grand Theft Auto. You explore the whole Rock in 3D on foot, by car, moped, speedboat and cable car, take six story missions, and dodge the police and the apes. Plays on a phone with touch controls or on a computer.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Shrikhand&display=swap">
+<style>
+:root{color-scheme:dark;--red:#d5262b;--sun:#ffc23d;--ink:#fff;--sh:0 1px 2px rgba(0,0,0,.85),0 0 8px rgba(0,0,0,.45)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#e58a55;overscroll-behavior:none;position:fixed;inset:0;width:100%}
+body{font:600 17px/1.25 "Barlow Condensed","Arial Narrow",Arial,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none;touch-action:none}
+#cv,#pad{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:none}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.hud{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;text-shadow:var(--sh)}.playing .hud{opacity:1}.scene .hud .off{opacity:0;pointer-events:none!important}
+.playing .hud button,.playing #mini{pointer-events:auto}
+#tl{position:absolute;left:12px;top:12px}#mini{width:clamp(96px,27vmin,150px);aspect-ratio:1;border-radius:50%;border:3px solid rgba(16,20,24,.85);display:block;box-shadow:0 2px 10px rgba(0,0,0,.4);touch-action:none}
+.barw{height:7px;border-radius:4px;background:rgba(10,14,18,.7);margin-top:6px;overflow:hidden;border:1px solid rgba(0,0,0,.5)}.barw i{display:block;height:100%;background:#58b368}.barw i.low{background:var(--red)}#vhp{background:#6fb1e0}
+#tr{position:absolute;right:12px;top:10px;text-align:right}#cash{font-size:30px;font-weight:700;line-height:1;color:#a8e08c}#clock,#ammo{font-size:18px}
+#stars{display:flex;justify-content:flex-end;gap:1px;height:24px;opacity:0;margin:2px 0}#stars.on{opacity:1}#stars svg{width:22px;fill:rgba(10,14,18,.55)}#stars .lit{fill:var(--sun)}#stars .blink{animation:bl .5s steps(2) infinite}@keyframes bl{50%{fill:#fff;opacity:.35}}
+#mid{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:min(44vw,460px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px}
+#obj{font-size:19px;opacity:0;text-wrap:balance}#obj.on{opacity:1}#timer{font-size:30px;font-weight:700;line-height:1}#timer.low{color:#ff6c5e}#prog{width:140px;height:9px;border-radius:5px;background:rgba(10,14,18,.7);overflow:hidden}#prog i{display:block;height:100%;background:var(--sun)}
+#toast{font-size:18px;padding:5px 12px;border-radius:6px;background:rgba(14,18,22,.78);opacity:0;transition:opacity .25s;text-shadow:none;text-wrap:balance}#toast.on{opacity:1}
+#area,#label{position:absolute;opacity:0;transition:opacity .5s}#area.on,#label.on{opacity:1}#area{left:14px;top:calc(clamp(96px,27vmin,150px) + 44px);font:400 25px/1 Shrikhand,Georgia,serif;color:var(--sun)}#label{right:12px;top:136px;font-size:18px;text-align:right;max-width:46vw}
+#sub{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);width:min(86vw,680px);text-align:center;font-size:21px;opacity:0;text-wrap:balance;z-index:3}#sub.on{opacity:1}#sub b{color:var(--sun);margin-right:.45em}.touch:not(.scene) #sub{bottom:auto;top:27%;width:min(60vw,560px);font-size:19px}
+#big{position:absolute;inset:0;display:grid;place-content:center;text-align:center;opacity:0;transition:opacity .35s}#big.on{opacity:1}#big b{font:400 clamp(44px,13vmin,104px)/1 Shrikhand,Georgia,serif;display:block;text-shadow:0 4px 0 rgba(0,0,0,.35),0 0 30px rgba(0,0,0,.5)}#big span{font-size:30px;font-weight:700}#big.bad b{color:#ff5148}#big.cop b{color:#6ea4ff}#big.good b,#big.title b{color:var(--sun)}
+.lb{position:absolute;left:0;right:0;height:0;background:#0a0c0e;transition:height .4s;pointer-events:none}.lb.t{top:0}.lb.u{bottom:0}.scene .lb{height:11%}
+#hurt{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .45s;background:radial-gradient(transparent 45%,rgba(190,10,10,.75))}#fade{position:absolute;inset:0;background:#0a0c0e;opacity:0;pointer-events:none}
+#joy{position:absolute;left:98px;top:calc(100% - 104px);width:118px;height:118px;margin:-59px;border-radius:50%;background:rgba(12,18,24,.28);border:2px solid rgba(255,255,255,.4);display:none}#joyk{position:absolute;left:32px;top:32px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.62)}#joy.on{border-color:#fff}
+.b{position:absolute;display:none;place-items:center;border-radius:50%;width:64px;height:64px;background:rgba(12,18,24,.46);border:2px solid rgba(255,255,255,.5);font-size:16px;font-weight:700;text-shadow:none;padding:0}.b.dn{background:rgba(255,194,61,.85);color:#1a1206}.b.L{width:84px;height:84px;font-size:20px}
+@media(pointer:coarse){.playing #joy{display:block}.b{display:grid}}.touch #joy{display:block}.touch .b{display:grid}
+#bFire{right:22px;bottom:28px}#bRun{right:116px;bottom:22px}#bJump{right:98px;bottom:98px}#bGun{right:22px;bottom:124px;display:none!important}.armed #bGun{display:grid!important}
+#bGas{right:20px;bottom:26px;height:104px!important;border-radius:26px!important}#bBrake{right:114px;bottom:22px}#bHand{right:112px;bottom:98px}#bHorn{right:188px;bottom:22px;width:54px;height:54px}#bRadio{right:20px;bottom:142px;width:54px;height:54px}#bFire2{right:84px;bottom:170px;width:58px;height:58px}
+.veh .f,body:not(.veh) .v,.veh #bGun,body:not(.armed) #bFire2,.boat #bHand,.boat #bRadio{display:none!important}
+#bAct{position:absolute;right:20px;bottom:206px;min-height:48px;padding:0 18px;border-radius:24px;background:var(--sun);color:#1a1206;font-size:19px;font-weight:700;text-shadow:none;box-shadow:0 2px 8px rgba(0,0,0,.35)}.veh #bAct{bottom:240px;background:rgba(12,18,24,.6);color:#fff;border:2px solid rgba(255,255,255,.5)}#bAct.dn{filter:brightness(.8)}
+#bPause{position:absolute;left:calc(clamp(96px,27vmin,150px) + 20px);top:12px;width:44px;height:44px;border-radius:50%;background:rgba(12,18,24,.5);display:grid;place-items:center}#bPause svg{width:18px;fill:#fff}
+@media(max-height:460px){#bAct,.veh #bAct{right:206px;bottom:104px}.veh #bAct{right:256px;bottom:26px}#bRadio{right:188px;bottom:84px}#bFire2{right:20px;bottom:142px}#area{font-size:22px}#label{top:128px}}
+@media(max-width:520px){#mid{top:calc(clamp(96px,27vmin,150px) + 72px);width:88vw}.touch:not(.scene) #sub{top:34%;width:86vw}#label{top:136px}#bHorn{right:20px;bottom:206px}#bFire2{right:92px}.veh #bAct{bottom:276px}}
+@media(hover:hover) and (pointer:fine){body:not(.touch) #bAct::before{content:"E";display:inline-block;margin-right:9px;padding:0 7px;border-radius:4px;background:rgba(0,0,0,.25)}}
+#title{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 6vw 7vh;background:linear-gradient(transparent 38%,rgba(24,10,22,.72));transition:opacity .6s}#title.off{opacity:0;pointer-events:none}
+#title h1{font:400 clamp(62px,17vw,168px)/.86 Shrikhand,Georgia,serif;margin:0;color:var(--sun);text-shadow:0 .04em 0 #b3201f,0 .08em .22em rgba(0,0,0,.5);transform:rotate(-3deg);transform-origin:left bottom}#title p{font-size:clamp(19px,2.6vw,27px);margin:14px 0 18px;max-width:30em;text-shadow:var(--sh)}
+#go{display:flex;gap:12px;flex-wrap:wrap}#go button,.sheet button{min-height:54px;padding:0 34px;border-radius:8px;background:var(--red);font-size:24px;font-weight:700}#go .alt,.sheet .alt{background:rgba(12,18,24,.62)}#load{width:min(340px,80vw)}#load .barw{height:10px}#bar{width:0;background:var(--sun)!important;transition:width .3s}#loadt{font-size:18px;min-height:1.3em}#title small{font-size:14px;font-weight:500;margin-top:16px;opacity:.85}
+.sheet{position:absolute;inset:0;z-index:5;background:rgba(13,30,42,.95);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:22px;padding:18px;overflow:auto;touch-action:pan-y}#bigmap{width:100%;height:calc(100vh - 36px);height:calc(100dvh - 36px);border-radius:10px;touch-action:none;cursor:crosshair}.sheet h2{font:400 38px/1 Shrikhand,Georgia,serif;color:var(--sun);margin:4px 0 6px}.sheet p{margin:0 0 12px;font-weight:500}.sheet label{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;min-height:46px}.sheet select{font:inherit;font-size:17px;height:40px;background:#0b1a25;color:#fff;border:1px solid #58707f;border-radius:6px;padding:0 8px}input[type=range]{accent-color:var(--sun);width:100%;height:32px;touch-action:none}.sheet button{width:100%;margin-top:10px;font-size:20px}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-weight:500;margin-bottom:8px}.key i{display:inline-block;width:18px;height:18px;border-radius:50%;text-align:center;font:700 13px/18px inherit;margin-right:5px;font-style:normal}
+@media(max-width:940px) and (orientation:landscape){.sheet{grid-template-columns:minmax(0,1fr) minmax(0,290px)}}
+@media(max-width:720px) and (orientation:portrait){.sheet{grid-template-columns:minmax(0,1fr)}#bigmap{height:56vh}}#credits{display:block;text-align:center;padding:12vh 8vw}#credits h2{font-size:clamp(44px,12vw,84px)}#credits p{max-width:32em;margin:0 auto 14px;font-size:21px}#credits button{max-width:320px}
+@media(prefers-reduced-motion:reduce){#stars .blink{animation:none;opacity:.6}}
+</style></head><body>
+<canvas id="cv"></canvas><div id="pad"></div><div id="hurt"></div>
+<div class="lb t"></div><div class="lb u"></div>
+<div class="hud">
+ <div id="tl" class="off"><canvas id="mini" width="220" height="220" role="button" aria-label="Open map"></canvas><div class="barw"><i id="hp"></i></div><div class="barw" id="vhpw" hidden><i id="vhp"></i></div></div>
+ <button id="bPause" class="off" aria-label="Pause"><svg viewBox="0 0 18 18"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg></button>
+ <div id="tr" class="off"><div id="cash"></div><div id="stars"></div><div id="clock"></div><div id="ammo"></div></div>
+ <div id="mid" class="off"><div id="timer" hidden></div><div id="obj"></div><div id="prog" hidden><i></i></div><div id="toast" role="status"></div></div>
+ <div id="area" class="off"></div><div id="label" class="off"></div><div id="sub"></div>
+ <div class="off"><div id="joy"><div id="joyk"></div></div>
+  <button id="bFire" class="b L f"><span id="bFireT">Punch</span></button><button id="bRun" class="b f">Run</button><button id="bJump" class="b f">Jump</button><button id="bGun" class="b f">Swap</button>
+  <button id="bGas" class="b L v">Go</button><button id="bBrake" class="b v">Brake</button><button id="bHand" class="b v">Drift</button><button id="bHorn" class="b v">Horn</button><button id="bRadio" class="b v">Radio</button><button id="bFire2" class="b v">Fire</button>
+  <button id="bAct" hidden><span id="bActT"></span></button></div>
+ <div id="big"></div>
+</div>
+<div id="fade"></div>
+<div id="title"><h1>Levanter</h1><p>Gibraltar, 1995. Cheap tobacco, fast boats, and four miles of water between you and the money.</p>
+ <div id="load"><div class="barw"><i id="bar"></i></div><div id="loadt">Loading</div></div>
+ <div id="go" hidden><button id="cont" hidden>Continue</button><button id="new">Play</button></div><small>A work of fiction. All characters and businesses are invented.</small></div>
+<div id="menu" class="sheet" hidden><canvas id="bigmap" aria-label="Map. Tap to set a waypoint."></canvas><div><h2>Paused</h2><p id="prog2"></p><p>Tap the map to set a waypoint.</p>
+ <div class="key"><span><i style="background:#e85fa8">P</i>Respray</span><span><i style="background:#4c5a3c">S</i>Weapons</span><span><i style="background:#c96b1c">F</i>Food</span><span><i style="background:#b3272d">C</i>Cable car</span></div>
+ <label>Graphics<select id="quality"><option value="auto">Automatic</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+ <label>Sound<input id="sound" type="range" min="0" max="1" step=".05" value="1"></label><label>Radio<input id="music" type="range" min="0" max="1" step=".05" value=".8"></label><label>Look speed<input id="look" type="range" min=".4" max="2" step=".1" value="1"></label>
+ <button id="resume">Resume</button><button id="restart" class="alt">Start story again</button></div></div>
+<div id="credits" class="sheet" hidden><h2>Levanter</h2><p>By the end of that summer the launches were gone from the bay, and the town had to find another way to live.</p><p>Thank you for playing. The Rock is still yours to explore, and there may be packets you haven't found.</p><button id="credok">Keep playing</button></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="js/util.js"></script><script src="js/models.js"></script><script src="js/world.js"></script><script src="js/audio.js"></script><script src="js/game.js"></script><script src="js/missions.js"></script><script src="js/ui.js"></script><script src="js/main.js"></script>
+</body></html>
